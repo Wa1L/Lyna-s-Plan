@@ -26,7 +26,7 @@ const drafts = () => local('drafts') || {}, setDraft = (id, v) => { const d = dr
 const result = (x, t) => `<article class="panel text"><header><h3>${waiting(t) ? 'Sent' : 'Corrected'} <small>${when(t.fixed_at || t.sent_at)}</small></h3>${waiting(t) ? '' : `<b class="pts">${+t.points}<small> of 10</small></b>`}</header>${waiting(t) ? paper(x, t.body) : `<p class="paper diff" lang="de">${marked(x, t.body, t.fixed)}</p>${t.body.trim() === t.fixed.trim() ? '<p class="verdict good">No mistakes. Wunderbar!</p>' : '<p class="soft">Red was wrong or extra, green is how it should be.</p>'}${t.comment ? `<p class="note"><b>Wail:</b> ${x.esc(t.comment)}</p>` : ''}`}</article>`;
 
 async function send(x, id, body) { await sy.call('text-send', { task: id, title: task(id).title, body }); setDraft(id); db.tickLink(`#/schreiben/${id}`); await load(true); }
-const why = () => db.isPreview ? 'This is a preview, so nothing can be sent.' : 'Connect this device under Fortschritt, then you can send it to Wail. Your draft is saved here.';
+const why = () => db.isPreview ? 'This is a preview, so nothing can be sent.' : 'Sign in under Fortschritt, then you can send it to Wail. Your draft is saved here.';
 
 export async function corner(x, stay) {
   const data = await load(); if (!stay()) return; const t = db.today(), dr = drafts();

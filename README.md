@@ -13,10 +13,10 @@ Scheduling uses FSRS-7 through [ts-fsrs](https://github.com/open-spaced-repetiti
 
 ## Shared progress, voice notes and reminders
 
-Optional: without a code the app works on its own in one browser.
+Optional: without signing in the app works on its own in one browser.
 
 - `supabase/functions/line/` is one server function: progress sync, voice notes that unlock by date, push reminders and calendar feeds. `supabase/schema.sql` is the database. The tables cannot be reached with the public API key.
-- There are two private codes, one for the learner and one for the coach (read-only, plus voice notes). Only their hashes are stored. Open `#/verbinden/<code>` once per device, or type the code under Fortschritt. Never commit a code.
+- There are two accounts, Lyna (learner) and Wail (coach: read-only progress, plus voice notes and corrections). Passwords are stored as bcrypt hashes in the database, and after five wrong tries sign-in is blocked for 1 minute, then longer, up to an hour. How to set a password is at the top of `supabase/schema.sql`. Never commit a password.
 - Two devices are merged card by card and tick by tick (`docs/js/merge.js`).
 - After editing `docs/js/plan.js`, run `node tools/build-schedule.mjs`. Reminders and calendars read `docs/schedule.json` from the live site.
 - `docs/js/exam.js` holds the writing tasks and the three mini-tests. After changing a listening text run `node tools/build-cards.mjs`, then `tools/make-audio.py`.

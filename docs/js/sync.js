@@ -1,12 +1,12 @@
-// Talks to the server function. Works only when a line code is connected; the app never depends on it.
+// Talks to the server function. Works only when someone is signed in; the app never depends on it.
 import * as db from './store.js';
 export const API = 'https://dfcmhvohyhchixsjtteq.supabase.co/functions/v1/line';
 export const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } };
 export async function call(a, body = {}, code = db.conn?.code) {
   const form = body instanceof FormData, c = new AbortController(), t = setTimeout(() => c.abort(), form ? 60000 : 20000);
   try {
-    const r = await fetch(API, { method: 'POST', signal: c.signal, headers: { 'x-line-code': code, ...(form ? {} : { 'content-type': 'application/json' }) }, body: form ? body : JSON.stringify({ a, tz: tz(), ...body }) });
-    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || r.status), { status: r.status }); return j;
+    const r = await fetch(API, { method: 'POST', signal: c.signal, headers: { ...(a === 'login' ? { 'x-line-login': '1' } : { 'x-line-code': code }), ...(form ? {} : { 'content-type': 'application/json' }) }, body: form ? body : JSON.stringify({ a, tz: tz(), ...body }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || r.status), { status: r.status, mins: j.mins }); return j;
   } finally { clearTimeout(t); }
 }
 export const live = () => !!db.conn && !db.isPreview;
@@ -27,10 +27,8 @@ export function sync() {
   busy = run().then(news => { status.at = Date.now(); status.error = null; heard.forEach(f => f(news)); }, e => { status.error = e.status === 401 ? 'code' : 'offline'; heard.forEach(f => f(false)); }).finally(() => { busy = null; if (again) { again = false; sync(); } });
   return busy;
 }
-export async function connect(code) {
-  code = code.trim().toLowerCase(); const m = /((?:lyna|wail)(?:-[a-z0-9]{5}){4})/.exec(code); if (!m) throw new Error('code');
-  const { role } = await call('hello', {}, m[1]); db.setConn({ code: m[1], role, rev: -1, dirty: role === 'learner' }); return role;
-}
+export async function signIn(user, pw) { const { role, code } = await call('login', { user, pw }); db.setConn({ code, role, rev: -1, dirty: role === 'learner' }); return role; }
+export async function signOut() { await pushOff().catch(() => {}); await call('logout').catch(() => {}); db.setConn(null); db.setGuest(false); }
 db.onChange(() => { if (!live() || db.coach) return; if (!db.conn.dirty) db.setConn({ ...db.conn, dirty: true }); clearTimeout(timer); timer = setTimeout(sync, 8000); });
 if (live()) { addEventListener('online', sync); document.addEventListener('visibilitychange', sync); setInterval(() => document.visibilityState === 'visible' && sync(), 120000); }
 

@@ -10,7 +10,7 @@ async function days() {
   if (Date.now() - planAt > 36e5) { const r = await fetch(`${SITE}schedule.json`); if (r.ok) { plan = await r.json(); planAt = Date.now(); } else if (!plan.length) throw new Error('no schedule'); }
   return plan;
 }
-const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type,x-line-code', 'access-control-allow-methods': 'POST,GET,OPTIONS', 'access-control-max-age': '86400' };
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type,x-line-code,x-line-login', 'access-control-allow-methods': 'POST,GET,OPTIONS', 'access-control-max-age': '86400' };
 const json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { ...CORS, 'content-type': 'application/json', 'cache-control': 'no-store' } });
 const ok = <T>(r: { data: T; error: any }): T => { if (r.error) throw new Error(r.error.message); return r.data; };
 const sha = async (s: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -72,9 +72,16 @@ Deno.serve(async req => {
     if (req.method !== 'POST') return json({ error: 'method' }, 405);
     if (req.headers.get('x-cron')) return req.headers.get('x-cron') === await conf('cron_secret') ? json(await tick()) : json({ error: 'no' }, 403);
 
+    if (+(req.headers.get('content-length') ?? 0) > 6_500_000) return json({ error: 'too big' }, 413);
+    if (req.headers.get('x-line-login')) {
+      // The database checks the password and slows down after five wrong tries.
+      const b = await req.json(), token = [...crypto.getRandomValues(new Uint8Array(24))].map(x => x.toString(16).padStart(2, '0')).join('');
+      const r = ok(await db.rpc('sign_in', { p_name: str(b.user, 20).toLowerCase(), p_pw: typeof b.pw === 'string' ? b.pw.slice(0, 72) : '', p_token_hash: await sha(token) })) as any;
+      return r.error ? json(r, r.error === 'wait' ? 429 : 401) : json({ role: r.role, code: token });
+    }
+
     const code = (req.headers.get('x-line-code') ?? '').trim().toLowerCase(); if (code.length < 20 || code.length > 60) return json({ error: 'code' }, 401);
     const role = (ok(await db.from('access').select('role').eq('code_hash', await sha(code)).maybeSingle()) as any)?.role; if (!role) return json({ error: 'code' }, 401);
-    if (+(req.headers.get('content-length') ?? 0) > 6_500_000) return json({ error: 'too big' }, 413);
 
     if ((req.headers.get('content-type') ?? '').startsWith('multipart/form-data')) {
       if (role !== 'coach') return json({ error: 'role' }, 403);
@@ -90,7 +97,7 @@ Deno.serve(async req => {
 
     const b = await req.json(), tz = goodTz(b.tz);
     switch (b.a) {
-      case 'hello': return json({ role });
+      case 'logout': await db.from('access').delete().eq('code_hash', await sha(code)); return json({ ok: true });
       case 'pull': {
         const p = ok(await db.from('progress').select('rev,tz,updated_at').eq('id', 1).single()) as any;
         if (!p.rev) p.tz = null; // Lyna has not connected yet

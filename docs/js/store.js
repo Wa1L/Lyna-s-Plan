@@ -1,4 +1,4 @@
-// Progress lives in localStorage. If a line code is connected, sync.js also keeps a copy on the server.
+// Progress lives in localStorage. If someone is signed in, sync.js also keeps a copy on the server.
 import { DefaultScheduler } from './vendor/ts-fsrs.js';
 import { CARDS } from './cards.js';
 import { DAYS } from './plan.js';
@@ -8,6 +8,9 @@ const offset = new URLSearchParams(location.search).get('date');
 const CONN = 'linie-a1-conn';
 export let conn = null; try { conn = JSON.parse(localStorage.getItem(CONN)); } catch { /* none */ }
 export const setConn = c => { conn = c; try { c ? localStorage.setItem(CONN, JSON.stringify(c)) : localStorage.removeItem(CONN); } catch { /* storage blocked */ } };
+const GUEST = 'linie-a1-guest'; let guest = false; try { guest = !!localStorage.getItem(GUEST); } catch { /* none */ }
+export const setGuest = on => { guest = on; try { on ? localStorage.setItem(GUEST, '1') : localStorage.removeItem(GUEST); } catch { /* storage blocked */ } };
+export const gated = () => !conn && !guest && !isPreview; // show the sign-in screen first
 export const isPreview = !!offset;                       // ?date=... is a sandbox and never touches real progress
 export const coach = !isPreview && conn?.role === 'coach'; // Wail's device mirrors Lyna's progress, read-only
 const KEY = isPreview ? 'linie-a1-preview' : coach ? 'linie-a1-coach' : 'linie-a1';

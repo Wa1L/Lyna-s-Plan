@@ -1,4 +1,4 @@
-// Everything for two: connecting devices, Wail's page, voice notes, reminders and calendars.
+// Everything for two: signing in, Wail's page, voice notes, reminders and calendars.
 import * as db from './store.js';
 import * as sy from './sync.js';
 import * as wr from './writing.js';
@@ -25,7 +25,7 @@ export async function fillNotes(x) {
 const cal = (kind, zone) => { const u = sy.calUrl(kind, zone), w = u.replace('https:', 'webcal:'); return `<div class="row"><a class="btn line" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(w)}" target="_blank" rel="noopener">Google Calendar</a><a class="btn line" href="${w}">Apple or Outlook</a><a class="link" href="${u}">Download file</a></div>`; };
 export function linkBlocks() {
   const on = sy.live();
-  return `<section class="block" id="sync"><h2>Connected devices</h2><div data-sync></div></section>
+  return `<section class="block" id="sync"><h2>Account</h2><div data-sync></div></section>
   <section class="block"><h2>Reminders</h2><div data-push></div></section>
   <section class="block"><h2>Calendar</h2><p><b>Lessons with Wail</b>, with an alert 30 minutes before. The calendar follows the plan if it changes.</p>${cal('lessons', on && db.coach && sy.status.learnerTz || undefined)}${db.coach ? `<p class="gap-top">To invite Lyna, send this calendar:</p><button class="btn line" data-share-cal>Share with Lyna</button>` : `<p class="gap-top"><b>Every study day</b>, with an alert 5 minutes before.</p>${cal('study')}`}</section>`;
 }
@@ -34,23 +34,34 @@ export function wireLinks(x) {
   const draw = () => {
     if (!s) return; const st = sy.status;
     s.innerHTML = db.isPreview ? '<p>This is a preview. Nothing here is saved to the real plan.</p>' : sy.live()
-      ? `<p>${db.coach ? 'Connected as <b>Wail</b>. You see Lyna’s progress and cannot change it.' : 'Connected as <b>Lyna</b>. Your progress is saved online and shared with your other devices. Wail can see your streak, ticks and hardest words.'}</p><p class="soft">${st.error === 'code' ? 'This code no longer works. Disconnect and enter a new one.' : st.error ? 'Offline right now. Everything is saved here and will sync later.' : st.at ? `Synced ${ago(st.at)}.` : 'Syncing…'}</p><div class="row"><button class="btn line" data-t="sync">Sync now</button><button class="link danger" data-t="off">Disconnect this device</button></div>`
-      : `<p>Enter your code to keep the same progress on every device. On an iPhone, do this inside the app on your Home Screen.</p><form class="code" data-t="form"><input name="code" aria-label="Line code" placeholder="lyna-…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Connect</button></form>`;
+      ? `<p>${db.coach ? 'Signed in as <b>Wail</b>. You see Lyna’s progress and cannot change it.' : 'Signed in as <b>Lyna</b>. Your progress is saved online and shared with your other devices. Wail can see your streak, ticks and hardest words.'}</p><p class="soft">${st.error === 'code' ? 'You need to <a class="link" href="#/anmelden">sign in again</a>. Everything is still saved here.' : st.error ? 'Offline right now. Everything is saved here and will sync later.' : st.at ? `Synced ${ago(st.at)}.` : 'Syncing…'}</p><div class="row"><button class="btn line" data-t="sync">Sync now</button><button class="link danger" data-t="off">Sign out</button></div>`
+      : `<p>Sign in to keep the same progress on every device.</p><a class="btn" href="#/anmelden">Sign in</a>`;
   };
-  draw(); if (s) { sy.onSync(() => s.isConnected && draw()); s.onclick = async e => { const t = e.target.closest('[data-t]')?.dataset.t; if (t === 'sync') { await sy.sync(); x.toast(sy.status.error ? 'Could not sync right now' : 'Synced'); } if (t === 'off' && confirm('Disconnect this device? The progress stays on this device and online.')) { await sy.pushOff().catch(() => {}); db.setConn(null); location.hash = '#/'; location.reload(); } }; s.onsubmit = e => { e.preventDefault(); join(e.target.code.value, x); }; }
+  draw(); if (s) { sy.onSync(() => s.isConnected && draw()); s.onclick = async e => { const t = e.target.closest('[data-t]')?.dataset.t; if (t === 'sync') { await sy.sync(); x.toast(sy.status.error ? 'Could not sync right now' : 'Synced'); } if (t === 'off' && confirm('Sign out on this device? The progress stays saved.')) { if (!db.coach && db.conn.dirty) await sy.sync(); await sy.signOut(); location.hash = '#/'; location.reload(); } }; }
   const push = async () => {
     if (!p) return; const st = await sy.pushState(); if (!p.isConnected) return;
     const what = db.coach ? 'A message 20 minutes before each lesson, with Lyna’s streak and hardest words.' : 'Weeknights at 18:55 and weekends at 9:55, five minutes before your first train. Nothing on your day off or when you are already done.';
-    p.innerHTML = `<p>${what}</p>` + (!sy.live() ? '<p class="soft">Connect this device first.</p>' : st === 'no' ? `<p class="soft">${sy.isIos() ? 'On iPhone: open this site in Safari, tap Share, then “Add to Home Screen”. Open it from there and connect, then switch reminders on here.' : 'This browser cannot show reminders. The calendar below works everywhere.'}</p>` : st === 'denied' ? '<p class="soft">Notifications are blocked for this site. Allow them in your browser settings first.</p>' : `<button class="btn ${st === 'on' ? 'line' : ''}" data-p="${st === 'on' ? 'off' : 'on'}">${st === 'on' ? 'Turn reminders off' : 'Turn reminders on'}</button>`);
+    p.innerHTML = `<p>${what}</p>` + (!sy.live() ? '<p class="soft">Sign in first.</p>' : st === 'no' ? `<p class="soft">${sy.isIos() ? 'On iPhone: open this site in Safari, tap Share, then “Add to Home Screen”. Open it from there and sign in, then switch reminders on here.' : 'This browser cannot show reminders. The calendar below works everywhere.'}</p>` : st === 'denied' ? '<p class="soft">Notifications are blocked for this site. Allow them in your browser settings first.</p>' : `<button class="btn ${st === 'on' ? 'line' : ''}" data-p="${st === 'on' ? 'off' : 'on'}">${st === 'on' ? 'Turn reminders off' : 'Turn reminders on'}</button>`);
     const b = p.querySelector('[data-p]'); if (b) b.onclick = async () => { b.disabled = true; try { if (b.dataset.p === 'on') { await sy.pushOn(); x.toast('Reminders are on. A test message is on its way.'); } else { await sy.pushOff(); x.toast('Reminders are off'); } } catch (e) { x.toast(e.message === 'denied' ? 'You need to allow notifications first' : 'That did not work. Please try again.'); } push(); };
   }; push();
   const sh = x.$('[data-share-cal]'); if (sh) sh.onclick = async () => { const url = sy.calUrl('lessons', sy.status.learnerTz || undefined).replace('https:', 'webcal:'), text = `Deutsch mit Wail: add our lessons to your calendar\n${url}`; try { navigator.share ? await navigator.share({ title: 'Deutsch mit Wail', text }) : (await navigator.clipboard.writeText(text), x.toast('Copied. Paste it in a message to Lyna.')); } catch { /* closed */ } };
 }
-async function join(code, x) { try { const role = await sy.connect(code); location.replace(`${location.pathname}#/${role === 'coach' ? 'wail' : ''}`); location.reload(); } catch (e) { x.toast(e.message === 'code' ? 'This code is not right. Please check it.' : 'No connection. Please try again.'); } }
-export function connectView(code, x) {
-  const w = /^wail/.test(code || '');
-  x.main.innerHTML = `<div class="wrap page"><header class="ph"><h1>${w ? 'Hallo, Wail!' : 'Hallo, Lyna!'}</h1><p>${w ? 'Connect this device to see Lyna’s streak, hardest words and ticks, and to leave voice notes.' : 'Connect this device to keep the same progress on your phone and computer. Wail will see your streak, your ticks and your hardest words, so he can prepare the lessons.'}</p></header><button class="btn" data-join>Connect this device</button><p class="gap-top soft">On an iPhone, first add this site to your Home Screen, then paste the code in the app under Fortschritt.</p></div>`;
-  x.$('[data-join]').onclick = () => join(code || '', x);
+/** The sign-in screen. Tap a name, type the password. */
+export function loginView(x) {
+  const last = db.conn?.role === 'coach' ? 'wail' : db.conn ? 'lyna' : '';
+  x.main.innerHTML = `<div class="login"><form class="panel"><span class="roundel" aria-hidden="true">A1</span><h1>Willkommen!</h1><fieldset class="who"><legend>Who is travelling today?</legend>${['Lyna', 'Wail'].map(n => `<label><input type="radio" name="who" value="${n.toLowerCase()}" ${last === n.toLowerCase() ? 'checked' : ''} required><span><i aria-hidden="true">${n[0]}</i>${n}</span></label>`).join('')}</fieldset>
+    <input class="sr" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" value="${last}"><label class="pw">Password<input type="password" name="pw" autocomplete="current-password" maxlength="72" required></label><p class="err" role="alert"></p><button class="btn">Sign in</button><button type="button" class="link" data-guest>Look around without signing in</button></form></div>`;
+  const f = x.$('.login form'), err = f.querySelector('.err'), btn = f.querySelector('.btn');
+  f.onchange = e => { if (e.target.name === 'who') { f.username.value = e.target.value; f.pw.focus(); } };
+  f.querySelector('[data-guest]').onclick = () => { db.setGuest(true); location.hash === '#/anmelden' ? location.hash = '#/' : x.route(); };
+  f.onsubmit = async e => {
+    e.preventDefault(); btn.disabled = true; err.textContent = '';
+    try {
+      const role = await sy.signIn(f.who.value, f.pw.value), h = location.hash;
+      if (role === 'coach' && (h.length < 3 || /anmelden|verbinden/.test(h))) location.hash = '#/wail'; else if (/anmelden|verbinden/.test(h)) location.hash = '#/';
+      location.reload();
+    } catch (e) { btn.disabled = false; err.textContent = e.message === 'login' ? 'That password is not right. Please try again.' : e.message === 'wait' ? `Too many tries. Please wait ${e.mins} minute${e.mins > 1 ? 's' : ''}.` : 'No connection. Please try again.'; if (e.message === 'login') f.pw.select(); }
+  };
 }
 
 /* Wail's page */

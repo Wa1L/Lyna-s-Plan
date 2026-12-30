@@ -171,7 +171,7 @@ function viewUnit(id) {
 
 /* ---------- Progress ---------- */
 const month = () => `<ol class="month">${DAYS.map(d => { const it = d.items.filter(x => x.kind !== 'break'), p = it.length ? it.filter(x => (db.state.done[d.date] || []).includes(x.i)).length / it.length : 0; return `<li class="${d.off ? 'off' : ''}${d.date === db.today() ? ' today' : ''}"><a href="#/tag/${d.date}" style="--f:${p}" aria-label="${long(d.date)}: ${d.off ? 'day off' : `${Math.round(p * 100)}% done`}"><span>${D(d.date).getDate()}</span></a></li>`; }).join('')}</ol>`;
-const X = { main, $, $$, esc, ic, sayBtn, tint, toast, short, long, month, deckStat, DAYS, stampBook: () => stampBook(), celebrate: () => celebrate() };
+const X = { route: () => route(), main, $, $$, esc, ic, sayBtn, tint, toast, short, long, month, deckStat, DAYS, stampBook: () => stampBook(), celebrate: () => celebrate() };
 function viewProgress() {
   const s = deckStat(() => true), log = db.state.log, old = log.filter(l => !l[3]), ok = old.length ? Math.round(old.filter(l => l[2] > 1).length / old.length * 100) : null;
   const mins = DAYS.reduce((a, d) => a + d.items.filter(x => (db.state.done[d.date] || []).includes(x.i)).reduce((b, x) => b + x.min, 0), 0), set = db.state.set;
@@ -188,7 +188,7 @@ function viewProgress() {
   <fieldset><legend>Play audio automatically</legend>${opt('autoplay', 'true', 'On')}${opt('autoplay', 'false', 'Off')}</fieldset>
   <fieldset><legend>Most new cards per day</legend>${opt('newMax', '20', '20')}${opt('newMax', '35', '35')}${opt('newMax', '50', '50')}</fieldset>
   <fieldset><legend>Look</legend>${opt('theme', 'auto', 'Like my phone')}${opt('theme', 'light', 'Light')}${opt('theme', 'dark', 'Dark')}</fieldset></section>
-  <section class="block"><h2>Backup</h2><p>${sy.live() ? 'Your progress is also saved online. A backup file is an extra copy.' : 'Your progress is saved in this browser only. Connect your devices above, or save a backup before you switch phones.'}</p><div class="row"><button class="btn line" data-act="export">Save backup</button><label class="btn line">Load backup<input type="file" accept="application/json,.json" data-act="import" hidden></label><button class="link danger" data-act="wipe">Delete all progress</button></div></section></div>`;
+  <section class="block"><h2>Backup</h2><p>${sy.live() ? 'Your progress is also saved online. A backup file is an extra copy.' : 'Your progress is saved in this browser only. Sign in on your other devices, or save a backup before you switch phones.'}</p><div class="row"><button class="btn line" data-act="export">Save backup</button><label class="btn line">Load backup<input type="file" accept="application/json,.json" data-act="import" hidden></label><button class="link danger" data-act="wipe">Delete all progress</button></div></section></div>`;
   two.wireLinks(X); wr.summary(X);
 }
 
@@ -263,14 +263,15 @@ let trip = 0;
 function route(quiet) {
   const me = ++trip, stay = () => me === trip;
   audio.stop(); practice.stop(); two.stopRec(); sess = null; document.body.classList.remove('studying');
-  const [, a = '', b] = location.hash.split('/');
+  const [, a = '', b] = location.hash.split('/'), gate = db.gated() || a === 'anmelden' || a === 'verbinden';
+  document.body.classList.toggle('gate', gate); if (gate) return two.loginView(X);
   const nav = { '': 'today', tag: 'plan', plan: 'plan', karten: 'cards', einheiten: 'units', einheit: 'units', fortschritt: 'progress', wail: 'progress', schreiben: 'cards', test: 'cards' }[a];
   $$('[data-nav]').forEach(n => n.dataset.nav === nav ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'));
-  ({ '': viewToday, tag: () => viewDay(b), plan: viewPlan, karten: viewCards, lernen: () => { if (db.coach) { toast('Only Lyna can learn her cards'); return history.length > 1 ? history.back() : go('#/wail'); } startStudy(b); }, spiel: () => { document.body.classList.add('studying'); practice.game(X); }, diktat: () => { document.body.classList.add('studying'); practice.dictation(X); }, satzbau: () => { document.body.classList.add('studying'); practice.builder(X); }, schreiben: () => b ? wr.write(X, b, stay) : wr.corner(X, stay), test: () => wr.test(X, +b, stay), wail: () => two.wailView(X), verbinden: () => two.connectView(b, X), einheiten: viewUnits, einheit: () => viewUnit(+b), fortschritt: () => db.coach ? two.wailView(X) : viewProgress() }[a] || viewToday)();
+  ({ '': viewToday, tag: () => viewDay(b), plan: viewPlan, karten: viewCards, lernen: () => { if (db.coach) { toast('Only Lyna can learn her cards'); return history.length > 1 ? history.back() : go('#/wail'); } startStudy(b); }, spiel: () => { document.body.classList.add('studying'); practice.game(X); }, diktat: () => { document.body.classList.add('studying'); practice.dictation(X); }, satzbau: () => { document.body.classList.add('studying'); practice.builder(X); }, schreiben: () => b ? wr.write(X, b, stay) : wr.corner(X, stay), test: () => wr.test(X, +b, stay), wail: () => two.wailView(X), einheiten: viewUnits, einheit: () => viewUnit(+b), fortschritt: () => db.coach ? two.wailView(X) : viewProgress() }[a] || viewToday)();
   if (!quiet) scrollTo(0, 0); two.fillNotes(X); if (!document.body.classList.contains('studying')) celebrate();
 }
 // Show progress that arrived from another device, but never interrupt what someone is doing.
-sy.onSync(news => { if (news && !sess && !document.body.classList.contains('studying') && !/^#\/(verbinden|schreiben|test)/.test(location.hash) && !$('dialog[open]') && !document.activeElement?.matches('input,textarea') && !$('iframe') && !$('.rec .on') && !$('.rec>audio:not([hidden])') && !$$('audio').some(a => !a.paused)) route(true); });
+sy.onSync(news => { if (news && !sess && !document.body.classList.contains('studying') && !/^#\/(anmelden|schreiben|test)/.test(location.hash) && !$('dialog[open]') && !document.activeElement?.matches('input,textarea') && !$('iframe') && !$('.rec .on') && !$('.rec>audio:not([hidden])') && !$$('audio').some(a => !a.paused)) route(true); });
 addEventListener('hashchange', () => { route(); main.focus({ preventScroll: true }); });
 
 document.addEventListener('click', e => {
@@ -297,7 +298,7 @@ document.addEventListener('click', e => {
   if (act === 'flip') flip();
   if (act === 'undo') sess?.undo?.();
   if (act === 'export') { const u = URL.createObjectURL(new Blob([JSON.stringify(db.state)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `linie-a1-${db.today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e3); toast('Backup saved'); }
-  if (act === 'wipe' && confirm(`Delete all card progress and ticks${sy.live() ? ' on every connected device' : ''}? This cannot be undone.`)) { db.wipe(); location.reload(); }
+  if (act === 'wipe' && confirm(`Delete all card progress and ticks${sy.live() ? ' on all your devices' : ''}? This cannot be undone.`)) { db.wipe(); location.reload(); }
 });
 document.addEventListener('change', async e => {
   const el = e.target;
