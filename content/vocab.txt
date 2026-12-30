@@ -1,0 +1,569 @@
+## 0
+hallo|hello||Hallo, ich bin Lyna!|Hello, I'm Lyna!|👋
+Guten Morgen!|Good morning!||Guten Morgen, Frau Weber!|Good morning, Ms Weber!|🌅
+Guten Tag!|Hello! / Good day!||Guten Tag, Herr Klein!|Good day, Mr Klein!|☀️
+Guten Abend!|Good evening!||Guten Abend und herzlich willkommen!|Good evening and welcome!|🌆
+Gute Nacht!|Good night!||Gute Nacht, bis morgen!|Good night, see you tomorrow!|🌙
+Tschüss!|Bye!||Tschüss, Wail!|Bye, Wail!|👋
+Auf Wiedersehen!|Goodbye! (formal)||Auf Wiedersehen, Herr Braun!|Goodbye, Mr Braun!|🚪
+Bis später!|See you later!||Ich gehe jetzt. Bis später!|I'm going now. See you later!|⏰
+Wie geht's?|How are you?||Hi Tom, wie geht's?|Hi Tom, how are you?|🙂
+danke|thank you||Gut, danke! Und dir?|Good, thanks! And you?|🙏
+bitte|please / you're welcome||Einen Tee, bitte.|A tea, please.|🤲
+ja|yes||Ja, das ist mein Buch.|Yes, that is my book.|✅
+nein|no||Nein, ich heiße Mia.|No, my name is Mia.|❌
+Entschuldigung!|Excuse me! / Sorry!||Entschuldigung, wie heißen Sie?|Excuse me, what is your name?|🙋
+heißen|to be called||Wie heißt du?|What's your name?|🏷️
+der Name|name|die Namen|Mein Name ist Lyna.|My name is Lyna.|🪪
+kommen aus|to come from||Ich komme aus Algerien.|I come from Algeria.|🌍
+wohnen|to live (reside)||Wir wohnen in Berlin.|We live in Berlin.|🏠
+das Land|country|die Länder|Das Land ist sehr groß.|The country is very big.|🗺️
+die Stadt|city, town|die Städte|Wien ist eine Stadt.|Vienna is a city.|🏙️
+die Sprache|language|die Sprachen|Deutsch ist eine schöne Sprache.|German is a beautiful language.|🗣️
+buchstabieren|to spell||Buchstabieren Sie bitte Ihren Namen.|Please spell your name.|🔤
+das Buch|book|die Bücher|Das ist ein Buch.|That is a book.|📘
+das Heft|exercise book|die Hefte|Das Heft ist neu.|The exercise book is new.|📓
+der Kuli|pen (ballpoint)|die Kulis|Wo ist der Kuli?|Where is the pen?|🖊️
+der Bleistift|pencil|die Bleistifte|Der Bleistift ist gelb.|The pencil is yellow.|✏️
+der Stuhl|chair|die Stühle|Der Stuhl ist hier.|The chair is here.|🪑
+der Tisch|table|die Tische|Das Buch ist auf dem Tisch.|The book is on the table.|🍽️
+die Tasche|bag|die Taschen|Die Tasche ist rot.|The bag is red.|👜
+das Handy|mobile phone|die Handys|Wo ist mein Handy?|Where is my phone?|📱
+wie?|how?||Wie geht es Ihnen?|How are you? (formal)|❓
+wer?|who?||Wer ist das?|Who is that?|🧑
+woher?|where from?||Woher kommst du?|Where are you from?|🧭
+wo?|where?||Wo wohnst du?|Where do you live?|📍
+was?|what?||Was ist das?|What is that?|❔
+## 1
+der Kurs|course|die Kurse|Der Kurs beginnt heute.|The course starts today.|🧑‍🏫
+der Sommer|summer|die Sommer|Im Sommer lernen wir Deutsch.|In summer we learn German.|🌞
+international|international||Der Kurs ist international.|The course is international.|🌐
+der Mensch|human, person|die Menschen|Viele Menschen lernen Deutsch.|Many people learn German.|🧍
+die Leute (Pl.)|people||Die Leute sind sehr nett.|The people are very nice.|👥
+der Student / die Studentin|student|die Studenten / die Studentinnen|Lena ist Studentin.|Lena is a student.|🎓
+Herr …|Mr …||Das ist Herr Mori.|That is Mr Mori.|👨
+Frau …|Mrs / Ms …; woman|die Frauen|Frau Ruiz kommt aus Spanien.|Ms Ruiz comes from Spain.|👩
+Freut mich!|Nice to meet you!||Ich bin Elena. – Freut mich!|I'm Elena. – Nice to meet you!|🤝
+lernen|to learn||Ich lerne jeden Tag Deutsch.|I learn German every day.|📚
+sprechen (spricht)|to speak||Er spricht drei Sprachen.|He speaks three languages.|💬
+sein (ist)|to be||Sie ist aus Japan.|She is from Japan.|✨
+machen|to do / make||Was machst du heute?|What are you doing today?|🛠️
+leben|to live||Meine Familie lebt in Algerien.|My family lives in Algeria.|🌱
+verstehen|to understand||Ich verstehe das nicht.|I don't understand that.|💡
+Deutschland|Germany||Berlin ist in Deutschland.|Berlin is in Germany.|🇩🇪
+Österreich|Austria||Wien ist in Österreich.|Vienna is in Austria.|🇦🇹
+die Schweiz|Switzerland||Ich komme aus der Schweiz.|I come from Switzerland.|🇨🇭
+Frankreich|France||Paris ist in Frankreich.|Paris is in France.|🇫🇷
+Spanien|Spain||Kommst du aus Spanien?|Are you from Spain?|🇪🇸
+die Türkei|Turkey||Ayla kommt aus der Türkei.|Ayla comes from Turkey.|🇹🇷
+Deutsch|German||Ich lerne Deutsch.|I am learning German.|🥨
+Englisch|English||Sprechen Sie Englisch?|Do you speak English?|💂
+Französisch|French||Sami spricht Französisch.|Sami speaks French.|🥐
+Arabisch|Arabic||Wir sprechen zu Hause Arabisch.|We speak Arabic at home.|🕌
+und|and||Lena und Tarek lernen Deutsch.|Lena and Tarek learn German.|➕
+aber|but||Deutsch ist schwer, aber schön.|German is hard but beautiful.|↔️
+auch|also, too||Ich komme auch aus Oran.|I also come from Oran.|👯
+jetzt|now||Jetzt wohne ich in Leipzig.|Now I live in Leipzig.|⏱️
+ein bisschen|a little||Ich spreche ein bisschen Deutsch.|I speak a little German.|🤏
+sehr|very||Das ist sehr gut!|That is very good!|💯
+gut|good, well||Du sprichst gut Deutsch.|You speak German well.|👍
+neu|new||Ich bin neu hier.|I am new here.|🆕
+zusammen|together||Wir lernen zusammen.|We learn together.|🫶
+## 2
+die Zahl|number|die Zahlen|Die Zahl ist zu groß.|The number is too big.|🔢
+die Nummer|number (phone, house)|die Nummern|Die Nummer ist falsch.|The number is wrong.|#️⃣
+die Telefonnummer|phone number|die Telefonnummern|Wie ist deine Telefonnummer?|What is your phone number?|☎️
+die Handynummer|mobile number|die Handynummern|Meine Handynummer ist neu.|My mobile number is new.|📲
+die Adresse|address|die Adressen|Wie ist Ihre Adresse?|What is your address?|📍
+die Straße|street|die Straßen|Die Straße ist sehr lang.|The street is very long.|🛣️
+die Hausnummer|house number|die Hausnummern|Die Hausnummer ist zwölf.|The house number is twelve.|🏠
+die Postleitzahl (PLZ)|postcode|die Postleitzahlen|Wie ist die Postleitzahl von Bonn?|What is the postcode of Bonn?|📮
+der Wohnort|place of residence|die Wohnorte|Mein Wohnort ist Leipzig.|My place of residence is Leipzig.|🏘️
+der Vorname|first name|die Vornamen|Mein Vorname ist Lyna.|My first name is Lyna.|🏷️
+der Familienname|surname|die Familiennamen|Wie ist Ihr Familienname?|What is your surname?|🪪
+die E-Mail|email|die E-Mails|Ich schreibe eine E-Mail.|I am writing an email.|📧
+das Formular|form|die Formulare|Das Formular ist auf Deutsch.|The form is in German.|📝
+das Paket|parcel|die Pakete|Das Paket ist für Frau Möller.|The parcel is for Ms Möller.|📦
+der Brief|letter|die Briefe|Der Brief kommt aus Wien.|The letter comes from Vienna.|✉️
+die Post|post office; mail||Die Post ist da!|The mail is here!|🏤
+das Haus|house|die Häuser|Das Haus ist sehr alt.|The house is very old.|🏡
+das Auto|car|die Autos|Das Auto ist neu.|The car is new.|🚗
+der Hund|dog|die Hunde|Der Hund heißt Bruno.|The dog is called Bruno.|🐶
+das Bild|picture|die Bilder|Das Bild ist schön.|The picture is beautiful.|🖼️
+das Wort|word|die Wörter|Wie heißt das Wort auf Deutsch?|What is the word in German?|🔤
+der Mann|man; husband|die Männer|Der Mann kommt aus Polen.|The man comes from Poland.|👨
+das Kind|child|die Kinder|Das Kind ist drei Jahre alt.|The child is three years old.|🧒
+Wie bitte?|Pardon?||Wie bitte? Ich verstehe Sie nicht.|Pardon? I don't understand you.|👂
+noch einmal|once more||Noch einmal, bitte!|Once more, please!|🔁
+wiederholen|to repeat||Können Sie das bitte wiederholen?|Can you repeat that, please?|🔂
+langsam|slow(ly)||Bitte sprechen Sie langsam.|Please speak slowly.|🐢
+schreiben|to write||Wie schreibt man das?|How do you write that?|✍️
+richtig|correct||Ja, das ist richtig.|Yes, that is correct.|✅
+falsch|wrong||Nein, das ist falsch.|No, that is wrong.|❌
+hier|here||Ich wohne hier.|I live here.|📌
+da / dort|there||Dort ist die Post.|The post office is there.|👉
+Schönen Tag noch!|Have a nice day!||Danke, schönen Tag noch!|Thanks, have a nice day!|🌤️
+## 3
+das Café|café|die Cafés|Das Café heißt „Glück“.|The café is called "Glück".|☕
+der Kellner / die Kellnerin|waiter / waitress|die Kellner / die Kellnerinnen|Der Kellner bringt den Kaffee.|The waiter brings the coffee.|🤵
+der Gast|guest, customer|die Gäste|Der Gast möchte zahlen.|The guest would like to pay.|🧑‍🦱
+die Karte|menu; card|die Karten|Die Karte, bitte!|The menu, please!|🗒️
+bestellen|to order||Wir möchten bestellen.|We would like to order.|🙋
+zahlen / bezahlen|to pay||Ich möchte bitte zahlen.|I would like to pay, please.|💶
+die Rechnung|bill|die Rechnungen|Die Rechnung, bitte!|The bill, please!|🧾
+kosten|to cost||Was kostet der Kuchen?|How much is the cake?|🏷️
+der Euro / der Cent|euro / cent|die Euros / die Cents|Das macht vier Euro zwanzig.|That's four euros twenty.|💶
+Stimmt so!|Keep the change!||Hier sind zehn Euro. Stimmt so!|Here are ten euros. Keep the change!|🪙
+getrennt|separately||Zusammen oder getrennt?|Together or separately?|➗
+der Kaffee|coffee|die Kaffees|Ich trinke Kaffee mit Milch.|I drink coffee with milk.|☕
+der Tee|tea|die Tees|Der Tee ist heiß.|The tea is hot.|🍵
+das Wasser|water||Ich nehme ein Wasser.|I'll have a water.|💧
+der Saft|juice|die Säfte|Der Saft ist kalt.|The juice is cold.|🧃
+die Milch|milk||Kaffee ohne Milch, bitte.|Coffee without milk, please.|🥛
+der Zucker|sugar||Ich nehme Tee mit wenig Zucker.|I take tea with little sugar.|🍬
+das Eis|ice; ice cream||Eine Cola ohne Eis, bitte.|A cola without ice, please.|🍨
+der Kuchen|cake|die Kuchen|Der Kuchen ist sehr lecker.|The cake is very tasty.|🍰
+das Brötchen|bread roll|die Brötchen|Ich möchte zwei Brötchen.|I would like two bread rolls.|🥖
+möchten (ich möchte)|would like||Was möchten Sie trinken?|What would you like to drink?|💭
+nehmen (nimmt)|to take, have||Sie nimmt einen Tee.|She'll have a tea.|🫴
+trinken|to drink||Trinkst du gern Kaffee?|Do you like drinking coffee?|🥤
+haben (hat)|to have||Er hat eine Frage.|He has a question.|🤲
+Zeit haben|to have time||Hast du morgen Zeit?|Do you have time tomorrow?|🕒
+Lust haben|to feel like (doing sth.)||Hast du Lust auf Kino?|Do you feel like going to the cinema?|🤩
+Hunger / Durst haben|to be hungry / thirsty||Ich habe Hunger und Durst.|I am hungry and thirsty.|😋
+heiß|hot||Vorsicht, der Kaffee ist heiß!|Careful, the coffee is hot!|🔥
+kalt|cold||Das Wasser ist kalt.|The water is cold.|🧊
+lecker|tasty||Mmh, das ist lecker!|Mmm, that's tasty!|😋
+mit|with||Einen Tee mit Zucker, bitte.|A tea with sugar, please.|🤝
+ohne|without||Ich trinke Kaffee ohne Zucker.|I drink coffee without sugar.|🚫
+die Nachricht|message|die Nachrichten|Ich schreibe Wail eine Nachricht.|I'm writing Wail a message.|💬
+## 4
+das Essen|food; meal|die Essen|Das Essen ist fertig!|The food is ready!|🍲
+essen (isst)|to eat||Sie isst gern Fisch.|She likes eating fish.|🍴
+das Frühstück|breakfast|die Frühstücke|Zum Frühstück esse ich Brot.|I eat bread for breakfast.|🍳
+das Mittagessen|lunch|die Mittagessen|Das Mittagessen ist um eins.|Lunch is at one.|🥘
+das Abendessen|dinner|die Abendessen|Heute koche ich das Abendessen.|Today I'm cooking dinner.|🍝
+die Speisekarte|menu|die Speisekarten|Ich lese die Speisekarte.|I am reading the menu.|📜
+die Vorspeise|starter|die Vorspeisen|Als Vorspeise nehme ich Salat.|As a starter I'll have salad.|🥗
+das Hauptgericht|main course|die Hauptgerichte|Das Hauptgericht kostet zwölf Euro.|The main course costs twelve euros.|🍛
+die Nachspeise|dessert|die Nachspeisen|Die Nachspeise ist süß.|The dessert is sweet.|🍮
+die Suppe|soup|die Suppen|Ich esse eine Suppe.|I am eating a soup.|🥣
+der Salat|salad|die Salate|Ich nehme den Salat.|I'll have the salad.|🥗
+das Fleisch|meat||Ich esse kein Fleisch.|I don't eat meat.|🥩
+der Fisch|fish|die Fische|Magst du Fisch?|Do you like fish?|🐟
+das Hähnchen|chicken|die Hähnchen|Er nimmt das Hähnchen mit Reis.|He'll have the chicken with rice.|🍗
+das Gemüse|vegetables||Das Gemüse ist frisch.|The vegetables are fresh.|🥦
+die Kartoffel|potato|die Kartoffeln|Ich koche die Kartoffeln.|I am cooking the potatoes.|🥔
+der Reis|rice||Der Reis ist fertig.|The rice is ready.|🍚
+die Nudeln (Pl.)|pasta, noodles||Die Kinder essen gern Nudeln.|The children like eating pasta.|🍜
+das Brot|bread|die Brote|Das Brot aus Deutschland ist lecker.|Bread from Germany is tasty.|🍞
+der Käse|cheese||Ich möchte Brot mit Käse.|I would like bread with cheese.|🧀
+das Ei|egg|die Eier|Ich esse ein Ei.|I am eating an egg.|🥚
+das Obst|fruit||Obst ist gesund.|Fruit is healthy.|🍎
+schmecken|to taste||Die Suppe schmeckt gut!|The soup tastes good!|👅
+mögen (mag)|to like||Ich mag Schokolade.|I like chocolate.|❤️
+gern|gladly, like to||Ich koche gern.|I like cooking.|😊
+lieber|rather, prefer||Ich trinke lieber Tee.|I prefer drinking tea.|⚖️
+das Lieblingsessen|favourite food|die Lieblingsessen|Mein Lieblingsessen ist Couscous.|My favourite food is couscous.|😍
+süß|sweet||Der Kuchen ist zu süß.|The cake is too sweet.|🍭
+salzig|salty||Die Suppe ist sehr salzig.|The soup is very salty.|🧂
+scharf|spicy||Magst du scharfes Essen?|Do you like spicy food?|🌶️
+vegetarisch|vegetarian||Ist das Gericht vegetarisch?|Is the dish vegetarian?|🥕
+kein|no, not a||Ich habe keinen Hunger.|I'm not hungry.|🙅
+nicht|not||Der Fisch schmeckt nicht.|The fish doesn't taste good.|🚫
+kochen|to cook||Wir kochen heute zusammen.|We are cooking together today.|👩‍🍳
+## 5
+die Zeit|time||Ich habe leider keine Zeit.|Unfortunately I have no time.|⏳
+die Uhr|clock; o'clock|die Uhren|Es ist sieben Uhr.|It is seven o'clock.|🕖
+Wie spät ist es?|What time is it?||Entschuldigung, wie spät ist es?|Excuse me, what time is it?|⌚
+die Stunde|hour|die Stunden|Der Film dauert zwei Stunden.|The film lasts two hours.|⏰
+die Minute|minute|die Minuten|Der Bus kommt in fünf Minuten.|The bus comes in five minutes.|⏱️
+halb|half||Es ist halb neun.|It is half past eight.|🌗
+Viertel nach / vor|quarter past / to||Es ist Viertel nach acht.|It is quarter past eight.|🕣
+der Termin|appointment|die Termine|Ich habe am Montag einen Termin.|I have an appointment on Monday.|📅
+der Montag|Monday|die Montage|Am Montag beginnt der Kurs.|The course starts on Monday.|1️⃣
+der Dienstag|Tuesday|die Dienstage|Am Dienstag habe ich Zeit.|I have time on Tuesday.|2️⃣
+der Mittwoch|Wednesday|die Mittwoche|Am Mittwoch lerne ich mit Wail.|On Wednesday I study with Wail.|3️⃣
+der Donnerstag|Thursday|die Donnerstage|Am Donnerstag arbeite ich lange.|On Thursday I work long hours.|4️⃣
+der Freitag|Friday|die Freitage|Am Freitag gehen wir ins Kino.|On Friday we are going to the cinema.|5️⃣
+der Samstag|Saturday|die Samstage|Am Samstag schlafe ich lange.|On Saturday I sleep late.|6️⃣
+der Sonntag|Sunday|die Sonntage|Am Sonntag besuche ich Oma.|On Sunday I visit Grandma.|7️⃣
+das Wochenende|weekend|die Wochenenden|Schönes Wochenende!|Have a nice weekend!|🎉
+der Morgen|morning|die Morgen|Am Morgen trinke ich Kaffee.|In the morning I drink coffee.|🌅
+der Vormittag|late morning|die Vormittage|Am Vormittag bin ich im Büro.|In the late morning I am at the office.|🕙
+der Nachmittag|afternoon|die Nachmittage|Am Nachmittag habe ich frei.|I'm free in the afternoon.|🕓
+der Abend|evening|die Abende|Am Abend lerne ich Deutsch.|In the evening I learn German.|🌆
+die Nacht|night|die Nächte|In der Nacht schlafe ich.|At night I sleep.|🌃
+heute|today||Heute ist Mittwoch.|Today is Wednesday.|📆
+morgen|tomorrow||Morgen habe ich einen Termin.|Tomorrow I have an appointment.|➡️
+aufstehen|to get up||Ich stehe um sieben Uhr auf.|I get up at seven o'clock.|🛏️
+frühstücken|to have breakfast||Wir frühstücken um acht.|We have breakfast at eight.|🥐
+anfangen (fängt an)|to begin||Der Film fängt um acht an.|The film starts at eight.|🎬
+einkaufen|to go shopping||Am Samstag kaufen wir ein.|On Saturday we go shopping.|🛒
+fernsehen (sieht fern)|to watch TV||Er sieht am Abend fern.|He watches TV in the evening.|📺
+anrufen|to call (phone)||Ich rufe dich morgen an.|I'll call you tomorrow.|📞
+abholen|to pick up||Ich hole dich um sechs ab.|I'll pick you up at six.|🚙
+mitkommen|to come along||Kommst du mit?|Are you coming along?|🚶‍♀️
+schlafen (schläft)|to sleep||Das Kind schläft schon.|The child is already asleep.|😴
+die Einladung|invitation|die Einladungen|Danke für die Einladung!|Thanks for the invitation!|💌
+Tut mir leid.|I'm sorry.||Tut mir leid, ich kann nicht.|I'm sorry, I can't.|😔
+## 6
+die Sehenswürdigkeit|sight, attraction|die Sehenswürdigkeiten|Berlin hat viele Sehenswürdigkeiten.|Berlin has many sights.|🏛️
+das Museum|museum|die Museen|Das Museum ist heute geschlossen.|The museum is closed today.|🖼️
+der Park|park|die Parks|Der Park ist sehr groß.|The park is very big.|🌳
+der Bahnhof|station|die Bahnhöfe|Wo ist der Bahnhof?|Where is the station?|🚉
+der Platz|square|die Plätze|Der Platz ist im Zentrum.|The square is in the centre.|⛲
+die Kirche|church|die Kirchen|Die Kirche ist sehr alt.|The church is very old.|⛪
+das Rathaus|town hall|die Rathäuser|Das Rathaus ist am Marktplatz.|The town hall is on the market square.|🏛️
+der Turm|tower|die Türme|Der Turm ist hoch.|The tower is tall.|🗼
+die Brücke|bridge|die Brücken|Gehen Sie über die Brücke.|Go over the bridge.|🌉
+die Haltestelle|stop (bus, tram)|die Haltestellen|Wo ist die Haltestelle?|Where is the stop?|🚏
+der Bus|bus|die Busse|Ich fahre mit dem Bus.|I go by bus.|🚌
+die U-Bahn|underground|die U-Bahnen|Wir nehmen die U-Bahn.|We're taking the underground.|🚇
+die S-Bahn|suburban train|die S-Bahnen|Die S-Bahn kommt um zehn.|The S-Bahn comes at ten.|🚈
+die Straßenbahn|tram|die Straßenbahnen|Fährst du mit der Straßenbahn?|Are you going by tram?|🚋
+der Zug|train|die Züge|Der Zug nach Hamburg ist pünktlich.|The train to Hamburg is on time.|🚆
+das Fahrrad|bicycle|die Fahrräder|Mein Fahrrad ist kaputt.|My bicycle is broken.|🚲
+das Ticket / die Fahrkarte|ticket|die Tickets / die Fahrkarten|Ich kaufe eine Fahrkarte.|I am buying a ticket.|🎫
+fahren (fährt)|to drive, go (by vehicle)||Sie fährt mit dem Zug nach Bonn.|She is going to Bonn by train.|🚘
+gehen|to go, walk||Wir gehen in den Park.|We are going to the park.|🚶
+zu Fuß|on foot||Ich gehe zu Fuß zur Arbeit.|I walk to work.|👣
+geradeaus|straight on||Gehen Sie immer geradeaus.|Keep going straight on.|⬆️
+rechts|right||Die Post ist rechts.|The post office is on the right.|➡️
+links|left||Gehen Sie hier links.|Go left here.|⬅️
+abbiegen|to turn||Biegen Sie an der Ampel rechts ab.|Turn right at the traffic light.|↪️
+die Kreuzung|crossroads|die Kreuzungen|Gehen Sie bis zur Kreuzung.|Go as far as the crossroads.|✖️
+die Ampel|traffic light|die Ampeln|Die Ampel ist rot.|The traffic light is red.|🚦
+weit|far||Ist das weit?|Is that far?|🛤️
+nah|near||Der Park ist ganz nah.|The park is really near.|📍
+Wie komme ich zu …?|How do I get to …?||Wie komme ich zum Bahnhof?|How do I get to the station?|🗺️
+gestern|yesterday||Gestern war ich im Museum.|Yesterday I was at the museum.|⏮️
+war / waren|was / were||Wir waren in Berlin.|We were in Berlin.|🕰️
+schön|beautiful, nice||Die Altstadt ist sehr schön.|The old town is very beautiful.|🌷
+## 7
+die Arbeit|work|die Arbeiten|Die Arbeit beginnt um neun.|Work starts at nine.|💼
+der Job|job|die Jobs|Mein neuer Job ist super.|My new job is great.|🧑‍💻
+die Firma|company|die Firmen|Die Firma ist in München.|The company is in Munich.|🏢
+der Chef / die Chefin|boss|die Chefs / die Chefinnen|Meine Chefin heißt Frau Kramer.|My boss is called Ms Kramer.|👩‍💼
+der Kollege / die Kollegin|colleague|die Kollegen / die Kolleginnen|Das ist mein neuer Kollege.|This is my new colleague.|🧑‍🤝‍🧑
+der Kunde / die Kundin|customer|die Kunden / die Kundinnen|Der Kunde wartet im Büro.|The customer is waiting in the office.|🛍️
+die Aufgabe|task|die Aufgaben|Ich habe heute viele Aufgaben.|I have many tasks today.|📋
+das Gebäude|building|die Gebäude|Das Gebäude hat fünf Etagen.|The building has five floors.|🏬
+die Etage / der Stock|floor|die Etagen|Mein Büro ist in der zweiten Etage.|My office is on the second floor.|🔢
+das Erdgeschoss|ground floor|die Erdgeschosse|Die Kantine ist im Erdgeschoss.|The canteen is on the ground floor.|🚪
+der Aufzug|lift, elevator|die Aufzüge|Der Aufzug ist kaputt.|The lift is broken.|🛗
+die Treppe|stairs|die Treppen|Wir nehmen die Treppe.|We're taking the stairs.|🪜
+der Raum|room|die Räume|Der Raum ist hell.|The room is bright.|🚪
+die Kantine|canteen|die Kantinen|Wir essen in der Kantine.|We eat in the canteen.|🍽️
+die Toilette|toilet|die Toiletten|Wo sind die Toiletten, bitte?|Where are the toilets, please?|🚻
+der Konferenzraum|conference room|die Konferenzräume|Der Termin ist im Konferenzraum.|The appointment is in the conference room.|👥
+das Büro|office|die Büros|Ich bin heute nicht im Büro.|I'm not in the office today.|🏢
+der Schreibtisch|desk|die Schreibtische|Der Laptop ist auf dem Schreibtisch.|The laptop is on the desk.|🖥️
+der Computer|computer|die Computer|Ich arbeite am Computer.|I work at the computer.|💻
+der Drucker|printer|die Drucker|Der Drucker ist neben der Tür.|The printer is next to the door.|🖨️
+das Telefon|telephone|die Telefone|Das Telefon ist auf dem Tisch.|The telephone is on the table.|☎️
+der Ordner|file, folder|die Ordner|Der Ordner ist im Regal.|The folder is on the shelf.|🗂️
+die Pflanze|plant|die Pflanzen|Die Pflanze ist am Fenster.|The plant is by the window.|🪴
+der Papierkorb|wastepaper basket|die Papierkörbe|Der Papierkorb ist voll.|The wastepaper basket is full.|🗑️
+telefonieren|to phone||Sie telefoniert mit einem Kunden.|She is on the phone with a customer.|📞
+organisieren|to organise||Ich organisiere die Termine.|I organise the appointments.|📊
+kopieren|to copy||Kannst du das bitte kopieren?|Can you copy this, please?|📄
+sitzen|to sit||Er sitzt am Schreibtisch.|He is sitting at the desk.|🪑
+neben|next to||Das Büro ist neben der Kantine.|The office is next to the canteen.|↔️
+auf|on||Das Handy ist auf dem Tisch.|The phone is on the table.|⬆️
+an|at, on (vertical)||Der Kalender ist an der Wand.|The calendar is on the wall.|📌
+in|in||Wir sind in der Küche.|We are in the kitchen.|📥
+erste / zweite / dritte|first / second / third||Das ist die erste Tür links.|That's the first door on the left.|🥇
+## 8
+die Freizeit|free time||In der Freizeit lese ich gern.|In my free time I like reading.|🎈
+das Hobby|hobby|die Hobbys|Was sind deine Hobbys?|What are your hobbies?|🎨
+der Sport|sport||Ich mache gern Sport.|I like doing sport.|🏅
+spielen|to play||Die Kinder spielen im Garten.|The children are playing in the garden.|🎲
+schwimmen|to swim||Kannst du schwimmen?|Can you swim?|🏊
+tanzen|to dance||Wir tanzen gern Salsa.|We like dancing salsa.|💃
+wandern|to hike||Im Sommer wandern wir in den Bergen.|In summer we hike in the mountains.|🥾
+lesen (liest)|to read||Sie liest ein Buch.|She is reading a book.|📖
+malen|to paint||Meine Schwester malt gern.|My sister likes painting.|🎨
+singen|to sing||Er singt sehr gut.|He sings very well.|🎤
+fotografieren|to take photos||Ich fotografiere gern Menschen.|I like photographing people.|📸
+Rad fahren|to cycle||Am Sonntag fahren wir Rad.|On Sunday we go cycling.|🚴
+der Fußball|football|die Fußbälle|Er spielt jeden Samstag Fußball.|He plays football every Saturday.|⚽
+die Gitarre|guitar|die Gitarren|Kannst du Gitarre spielen?|Can you play the guitar?|🎸
+das Kino|cinema|die Kinos|Wir gehen heute ins Kino.|We're going to the cinema today.|🎬
+das Konzert|concert|die Konzerte|Das Konzert war toll!|The concert was great!|🎶
+immer|always||Ich trinke am Morgen immer Kaffee.|I always drink coffee in the morning.|💯
+oft|often||Ich gehe oft schwimmen.|I often go swimming.|🔁
+manchmal|sometimes||Manchmal koche ich.|Sometimes I cook.|🎲
+selten|rarely||Wir sehen selten fern.|We rarely watch TV.|🦄
+nie|never||Ich tanze nie.|I never dance.|🚫
+studieren|to study (at university)||Sie studiert Medizin in Wien.|She studies medicine in Vienna.|🎓
+die Universität (Uni)|university|die Universitäten|Die Uni ist im Zentrum.|The university is in the centre.|🏫
+die Bibliothek|library|die Bibliotheken|Ich lerne in der Bibliothek.|I study in the library.|📚
+das Seminar|seminar|die Seminare|Das Seminar beginnt um zehn.|The seminar starts at ten.|🧑‍🏫
+können (kann)|can, to be able to||Ich kann gut kochen.|I can cook well.|💪
+frei haben|to have time off||Am Wochenende habe ich frei.|I have the weekend off.|🏖️
+Spaß machen|to be fun||Deutsch lernen macht Spaß!|Learning German is fun!|🥳
+toll|great||Das ist eine tolle Idee!|That's a great idea!|🌟
+langweilig|boring||Der Film war langweilig.|The film was boring.|🥱
+hatte|had||Ich hatte gestern keine Zeit.|I had no time yesterday.|🕰️
+## 9
+die Wohnung|flat, apartment|die Wohnungen|Unsere Wohnung ist klein, aber schön.|Our flat is small but nice.|🏢
+das Zimmer|room|die Zimmer|Die Wohnung hat drei Zimmer.|The flat has three rooms.|🚪
+die Küche|kitchen|die Küchen|Wir essen in der Küche.|We eat in the kitchen.|🍳
+das Bad|bathroom|die Bäder|Das Bad ist neben der Küche.|The bathroom is next to the kitchen.|🛁
+das Wohnzimmer|living room|die Wohnzimmer|Das Sofa steht im Wohnzimmer.|The sofa is in the living room.|🛋️
+das Schlafzimmer|bedroom|die Schlafzimmer|Das Schlafzimmer ist dunkel.|The bedroom is dark.|🛏️
+das Kinderzimmer|children's room|die Kinderzimmer|Im Kinderzimmer ist es laut.|It's loud in the children's room.|🧸
+der Flur|hallway|die Flure|Die Schuhe stehen im Flur.|The shoes are in the hallway.|🚪
+der Balkon|balcony|die Balkone|Der Balkon ist sehr sonnig.|The balcony is very sunny.|🌿
+der Garten|garden|die Gärten|Der Hund ist im Garten.|The dog is in the garden.|🌻
+die Miete|rent|die Mieten|Die Miete ist zu teuer.|The rent is too expensive.|💸
+die Möbel (Pl.)|furniture||Die Möbel sind neu.|The furniture is new.|🛋️
+das Sofa|sofa|die Sofas|Ich finde das Sofa bequem.|I find the sofa comfortable.|🛋️
+das Bett|bed|die Betten|Das Bett ist sehr groß.|The bed is very big.|🛏️
+der Schrank|cupboard, wardrobe|die Schränke|Der Schrank steht an der Wand.|The wardrobe stands against the wall.|🚪
+der Sessel|armchair|die Sessel|Opa sitzt im Sessel.|Grandpa is sitting in the armchair.|💺
+die Lampe|lamp|die Lampen|Die Lampe hängt über dem Tisch.|The lamp hangs above the table.|💡
+der Teppich|carpet, rug|die Teppiche|Der Teppich liegt unter dem Tisch.|The rug lies under the table.|🧶
+das Regal|shelf|die Regale|Die Bücher stehen im Regal.|The books are on the shelf.|📚
+der Spiegel|mirror|die Spiegel|Der Spiegel hängt im Bad.|The mirror hangs in the bathroom.|🪞
+hell|bright, light||Das Zimmer ist schön hell.|The room is nice and bright.|🔆
+dunkel|dark||Der Flur ist zu dunkel.|The hallway is too dark.|🌑
+teuer|expensive||Der Schrank ist sehr teuer.|The wardrobe is very expensive.|💎
+günstig / billig|cheap||Die Lampe war günstig.|The lamp was cheap.|🏷️
+gemütlich|cosy||Das Wohnzimmer ist gemütlich.|The living room is cosy.|🕯️
+bequem|comfortable||Der Sessel ist sehr bequem.|The armchair is very comfortable.|☁️
+zu (+ Adjektiv)|too (e.g. too big)||Der Tisch ist zu groß.|The table is too big.|⚠️
+finden|to find; to think (opinion)||Wie findest du die Lampe?|What do you think of the lamp?|🔍
+stehen|to stand||Die Lampe steht neben dem Bett.|The lamp stands next to the bed.|🧍
+liegen|to lie||Das Buch liegt auf dem Sofa.|The book is lying on the sofa.|🛌
+hängen|to hang||Das Bild hängt an der Wand.|The picture is hanging on the wall.|🖼️
+unter|under||Die Katze ist unter dem Bett.|The cat is under the bed.|⬇️
+über|above||Das Regal hängt über dem Sofa.|The shelf hangs above the sofa.|⬆️
+hinter|behind||Der Garten ist hinter dem Haus.|The garden is behind the house.|🔙
+vor|in front of||Das Auto steht vor dem Haus.|The car is in front of the house.|🔜
+zwischen|between||Der Tisch steht zwischen den Stühlen.|The table stands between the chairs.|🔀
+## 10
+die Familie|family|die Familien|Meine Familie ist groß.|My family is big.|👨‍👩‍👧‍👦
+die Eltern (Pl.)|parents||Meine Eltern wohnen in Oran.|My parents live in Oran.|👫
+der Vater|father|die Väter|Mein Vater kocht gern.|My father likes cooking.|👨
+die Mutter|mother|die Mütter|Ihre Mutter heißt Anna.|Her mother is called Anna.|👩
+der Sohn|son|die Söhne|Ihr Sohn ist fünf Jahre alt.|Her son is five years old.|👦
+die Tochter|daughter|die Töchter|Seine Tochter studiert in Köln.|His daughter studies in Cologne.|👧
+der Bruder|brother|die Brüder|Ich habe einen Bruder.|I have a brother.|🧑
+die Schwester|sister|die Schwestern|Meine Schwester ist Ärztin.|My sister is a doctor.|👩‍🦱
+die Geschwister (Pl.)|siblings||Hast du Geschwister?|Do you have siblings?|🧒
+die Großeltern (Pl.)|grandparents||Wir besuchen die Großeltern.|We are visiting the grandparents.|👴
+der Opa / die Oma|grandpa / grandma|die Opas / die Omas|Oma hat Kuchen gebacken.|Grandma has baked a cake.|👵
+der Enkel / die Enkelin|grandson / granddaughter|die Enkel / die Enkelinnen|Erika hat drei Enkel.|Erika has three grandchildren.|👶
+der Onkel|uncle|die Onkel|Mein Onkel lebt in Paris.|My uncle lives in Paris.|🧔
+die Tante|aunt|die Tanten|Meine Tante hat zwei Kinder.|My aunt has two children.|👩‍🦰
+der Cousin / die Cousine|cousin (m / f)|die Cousins / die Cousinen|Kennst du meine Cousine?|Do you know my cousin?|🧑‍🤝‍🧑
+ledig|single||Er ist noch ledig.|He is still single.|🙋‍♂️
+verheiratet|married||Sie sind seit zehn Jahren verheiratet.|They have been married for ten years.|💍
+geschieden|divorced||Peter ist geschieden.|Peter is divorced.|💔
+heiraten|to marry||Sie haben im Mai geheiratet.|They got married in May.|💒
+geboren|born||Ich bin in Algier geboren.|I was born in Algiers.|👶
+das Leben|life|die Leben|Das Leben ist schön!|Life is beautiful!|🌈
+das Jahr|year|die Jahre|Das Jahr hat zwölf Monate.|The year has twelve months.|📅
+der Betrieb|business, company|die Betriebe|Der Betrieb ist sehr alt.|The business is very old.|🏭
+gründen|to found||Opa hat die Firma gegründet.|Grandpa founded the company.|🌱
+besuchen|to visit||Ich besuche meinen Opa.|I am visiting my grandpa.|🏡
+treffen (trifft)|to meet||Heute treffe ich meine Freundin.|Today I'm meeting my friend.|🤗
+sehen (sieht)|to see||Ich habe einen Film gesehen.|I saw a film.|👀
+lieben|to love||Sie liebt ihre Familie.|She loves her family.|❤️
+helfen (hilft)|to help||Er hilft seiner Mutter.|He helps his mother.|🆘
+letzte Woche|last week||Letzte Woche habe ich viel gelernt.|Last week I studied a lot.|⏪
+jeden Tag|every day||Wir telefonieren jeden Tag.|We talk on the phone every day.|🔁
+einmal im Monat|once a month||Einmal im Monat besuche ich sie.|I visit them once a month.|🗓️
+## 11
+der Beruf|profession, job|die Berufe|Mein Beruf macht Spaß.|My job is fun.|🧰
+Was sind Sie von Beruf?|What do you do for a living?||Was sind Sie von Beruf? – Ich bin Lehrerin.|What do you do? – I'm a teacher.|❓
+die Ausbildung|vocational training|die Ausbildungen|Die Ausbildung dauert drei Jahre.|The training takes three years.|📜
+arbeiten als|to work as||Sie arbeitet als Köchin.|She works as a cook.|💼
+der Arbeitsplatz|workplace|die Arbeitsplätze|Mein Arbeitsplatz ist hell.|My workplace is bright.|🖥️
+verdienen|to earn||Er verdient gut.|He earns well.|💰
+der Arzt / die Ärztin|doctor|die Ärzte / die Ärztinnen|Die Ärztin arbeitet im Krankenhaus.|The doctor works at the hospital.|👩‍⚕️
+der Lehrer / die Lehrerin|teacher|die Lehrer / die Lehrerinnen|Der Lehrer erklärt die Grammatik.|The teacher explains the grammar.|🧑‍🏫
+der Koch / die Köchin|cook, chef|die Köche / die Köchinnen|Der Koch arbeitet am Abend.|The cook works in the evening.|👨‍🍳
+der Verkäufer / die Verkäuferin|shop assistant|die Verkäufer / die Verkäuferinnen|Die Verkäuferin ist sehr nett.|The shop assistant is very nice.|🛍️
+der Krankenpfleger / die Krankenpflegerin|nurse|die Krankenpfleger / die Krankenpflegerinnen|Der Krankenpfleger hilft den Patienten.|The nurse helps the patients.|🩺
+der Ingenieur / die Ingenieurin|engineer|die Ingenieure / die Ingenieurinnen|Sie ist Ingenieurin bei Siemens.|She is an engineer at Siemens.|👷
+der Friseur / die Friseurin|hairdresser|die Friseure / die Friseurinnen|Mein Friseur heißt Ali.|My hairdresser is called Ali.|💇
+der Bäcker / die Bäckerin|baker|die Bäcker / die Bäckerinnen|Der Bäcker steht um drei Uhr auf.|The baker gets up at three o'clock.|🥖
+die Praxis|(doctor's) practice|die Praxen|Die Praxis ist im ersten Stock.|The practice is on the first floor.|🏥
+das Krankenhaus|hospital|die Krankenhäuser|Er arbeitet im Krankenhaus.|He works at the hospital.|🏥
+die Schule|school|die Schulen|Die Schule beginnt um acht.|School starts at eight.|🏫
+das Geschäft|shop|die Geschäfte|Das Geschäft ist bis 20 Uhr offen.|The shop is open until 8 pm.|🏪
+die Werkstatt|workshop, garage|die Werkstätten|Das Auto ist in der Werkstatt.|The car is at the garage.|🔧
+die Bäckerei|bakery|die Bäckereien|Ich kaufe Brot in der Bäckerei.|I buy bread at the bakery.|🥯
+unterrichten|to teach||Wail unterrichtet Deutsch.|Wail teaches German.|📝
+verkaufen|to sell||Sie hat ihr Auto verkauft.|She sold her car.|💵
+reparieren|to repair||Er hat mein Fahrrad repariert.|He repaired my bike.|🔩
+beraten (berät)|to advise||Sie berät die Kunden.|She advises the customers.|💁
+erklären|to explain||Können Sie das bitte erklären?|Can you explain that, please?|🧠
+der Patient / die Patientin|patient|die Patienten / die Patientinnen|Der Patient hat Fieber.|The patient has a fever.|🤒
+die Pause|break|die Pausen|Wir machen jetzt eine Pause.|We're taking a break now.|☕
+duzen / siezen|to say du / Sie||Wollen wir uns duzen?|Shall we say "du" to each other?|🤝
+Vollzeit / Teilzeit|full-time / part-time||Ich arbeite Teilzeit.|I work part-time.|⏲️
+## 12
+der Supermarkt|supermarket|die Supermärkte|Der Supermarkt ist um die Ecke.|The supermarket is around the corner.|🏬
+der Markt|market|die Märkte|Auf dem Markt ist das Obst frisch.|At the market the fruit is fresh.|🧺
+das Angebot|special offer|die Angebote|Die Äpfel sind heute im Angebot.|The apples are on offer today.|🏷️
+der Einkaufszettel|shopping list|die Einkaufszettel|Wo ist der Einkaufszettel?|Where is the shopping list?|📝
+das Kilo|kilo|die Kilos|Ein Kilo Äpfel, bitte.|A kilo of apples, please.|⚖️
+das Gramm|gram||Ich brauche 200 Gramm Käse.|I need 200 grams of cheese.|⚖️
+der Liter|litre|die Liter|Wir brauchen einen Liter Milch.|We need a litre of milk.|🥛
+die Flasche|bottle|die Flaschen|Eine Flasche Wasser, bitte.|A bottle of water, please.|🍾
+die Dose|can, tin|die Dosen|Ich nehme eine Dose Tomaten.|I'll take a tin of tomatoes.|🥫
+die Packung|packet|die Packungen|Zwei Packungen Nudeln, bitte.|Two packets of pasta, please.|📦
+das Stück|piece|die Stücke|Ich möchte ein Stück Kuchen.|I would like a piece of cake.|🍰
+die Tomate|tomato|die Tomaten|Die Tomaten sind reif.|The tomatoes are ripe.|🍅
+die Gurke|cucumber|die Gurken|Die Gurke kostet 80 Cent.|The cucumber costs 80 cents.|🥒
+die Zwiebel|onion|die Zwiebeln|Schneide bitte die Zwiebel.|Please cut the onion.|🧅
+die Karotte|carrot|die Karotten|Karotten sind gut für die Augen.|Carrots are good for the eyes.|🥕
+der Pilz|mushroom|die Pilze|Ich mag keine Pilze.|I don't like mushrooms.|🍄
+die Banane|banana|die Bananen|Die Banane ist noch grün.|The banana is still green.|🍌
+die Butter|butter||Ich esse Brot mit Butter.|I eat bread with butter.|🧈
+die Sahne|cream||Die Soße ist mit Sahne.|The sauce is made with cream.|🥛
+das Salz|salt||Die Suppe braucht mehr Salz.|The soup needs more salt.|🧂
+der Pfeffer|pepper||Mit Pfeffer schmeckt es besser.|It tastes better with pepper.|🌶️
+das Öl|oil|die Öle|Zuerst kommt Öl in die Pfanne.|First, oil goes into the pan.|🫒
+das Rezept|recipe|die Rezepte|Das Rezept ist von meiner Mutter.|The recipe is from my mother.|📖
+die Zutat|ingredient|die Zutaten|Wir haben alle Zutaten.|We have all the ingredients.|🧾
+schneiden|to cut||Du musst das Gemüse schneiden.|You have to cut the vegetables.|🔪
+braten (brät)|to fry||Er brät das Fleisch in Öl.|He fries the meat in oil.|🍳
+die Pfanne|pan|die Pfannen|Die Pfanne ist heiß.|The pan is hot.|🍳
+zuerst|first||Zuerst kaufe ich ein.|First I go shopping.|1️⃣
+dann|then||Dann koche ich die Suppe.|Then I cook the soup.|2️⃣
+danach|after that||Danach essen wir zusammen.|After that we eat together.|3️⃣
+zum Schluss|finally||Zum Schluss kommt der Käse.|Finally comes the cheese.|🏁
+müssen (muss)|must, have to||Ich muss heute lange arbeiten.|I have to work late today.|❗
+welch- ?|which?||Welches Brot möchten Sie?|Which bread would you like?|🤔
+am liebsten|most of all||Am liebsten esse ich Pizza.|Most of all I like eating pizza.|🥇
+## 13
+der Körper|body|die Körper|Sport ist gut für den Körper.|Sport is good for the body.|🧍
+der Kopf|head|die Köpfe|Mein Kopf tut weh.|My head hurts.|🗣️
+das Auge|eye|die Augen|Sie hat braune Augen.|She has brown eyes.|👁️
+das Ohr|ear|die Ohren|Mein Ohr tut weh.|My ear hurts.|👂
+die Nase|nose|die Nasen|Meine Nase ist rot.|My nose is red.|👃
+der Mund|mouth|die Münder|Öffnen Sie bitte den Mund.|Please open your mouth.|👄
+der Zahn|tooth|die Zähne|Der Zahn muss raus.|The tooth has to come out.|🦷
+der Hals|neck, throat|die Hälse|Ich habe Schmerzen im Hals.|I have pain in my throat.|🧣
+der Arm|arm|die Arme|Mein Arm ist gebrochen.|My arm is broken.|💪
+die Hand|hand|die Hände|Waschen Sie bitte die Hände.|Please wash your hands.|✋
+der Bauch|belly, stomach|die Bäuche|Mein Bauch tut weh.|My stomach hurts.|🤢
+der Rücken|back|die Rücken|Ich habe Schmerzen im Rücken.|I have back pain.|🧘
+das Bein|leg|die Beine|Meine Beine sind müde.|My legs are tired.|🦵
+der Fuß|foot|die Füße|Meine Füße tun weh.|My feet hurt.|🦶
+gesund|healthy||Obst und Gemüse sind gesund.|Fruit and vegetables are healthy.|🥗
+krank|ill, sick||Ich bin krank und bleibe zu Hause.|I'm ill and staying at home.|🤧
+die Schmerzen (Pl.)|pain||Seit wann haben Sie Schmerzen?|How long have you had pain?|⚡
+wehtun|to hurt||Wo tut es weh?|Where does it hurt?|🤕
+das Fieber|fever||Das Kind hat Fieber.|The child has a fever.|🌡️
+der Husten|cough||Der Husten ist schlimm.|The cough is bad.|😷
+die Erkältung|cold (illness)|die Erkältungen|Ich habe eine Erkältung.|I have a cold.|🤧
+die Apotheke|pharmacy|die Apotheken|Die Apotheke ist neben der Post.|The pharmacy is next to the post office.|⚕️
+die Tablette|pill|die Tabletten|Nehmen Sie eine Tablette am Tag.|Take one pill a day.|💊
+das Rezept (Arzt)|prescription|die Rezepte|Ich schreibe Ihnen ein Rezept.|I'll write you a prescription.|📄
+Gute Besserung!|Get well soon!||Tschüss und gute Besserung!|Bye and get well soon!|💐
+laufen (läuft)|to run||Er läuft jeden Morgen im Park.|He runs in the park every morning.|🏃
+joggen|to jog||Ich gehe zweimal pro Woche joggen.|I go jogging twice a week.|👟
+fit|fit||Sie ist sehr fit.|She is very fit.|🏋️
+sollen (soll)|should||Ich soll viel Wasser trinken.|I should drink a lot of water.|☝️
+bleiben|to stay||Bleiben Sie im Bett!|Stay in bed!|🛏️
+müde|tired||Am Abend bin ich oft müde.|In the evening I'm often tired.|🥱
+seit|since, for||Ich lerne seit einem Monat Deutsch.|I've been learning German for a month.|📆
+## 14
+die Kleidung|clothes||Im Winter brauche ich warme Kleidung.|In winter I need warm clothes.|👗
+die Hose|trousers|die Hosen|Die Hose ist zu lang.|The trousers are too long.|👖
+die Jeans|jeans|die Jeans|Er trägt eine blaue Jeans.|He is wearing blue jeans.|👖
+das Hemd|shirt|die Hemden|Das weiße Hemd ist elegant.|The white shirt is elegant.|👔
+die Bluse|blouse|die Blusen|Diese Bluse gefällt mir.|I like this blouse.|👚
+das T-Shirt|T-shirt|die T-Shirts|Ich kaufe ein grünes T-Shirt.|I am buying a green T-shirt.|👕
+der Pullover|jumper|die Pullover|Der Pullover ist sehr warm.|The jumper is very warm.|🧶
+die Jacke|jacket|die Jacken|Nimm deine Jacke mit!|Take your jacket with you!|🧥
+der Mantel|coat|die Mäntel|Sie trägt einen schwarzen Mantel.|She is wearing a black coat.|🧥
+das Kleid|dress|die Kleider|Das rote Kleid steht dir gut.|The red dress suits you.|👗
+der Rock|skirt|die Röcke|Der Rock ist zu kurz.|The skirt is too short.|👗
+der Schuh|shoe|die Schuhe|Die Schuhe sind neu.|The shoes are new.|👞
+die Socke|sock|die Socken|Wo ist meine zweite Socke?|Where is my second sock?|🧦
+der Schal|scarf|die Schals|Der Schal ist aus Italien.|The scarf is from Italy.|🧣
+die Mütze|hat, cap|die Mützen|Es ist kalt, ich brauche eine Mütze.|It's cold, I need a hat.|🧢
+die Farbe|colour|die Farben|Welche Farbe magst du?|Which colour do you like?|🎨
+rot|red||Die Ampel ist rot.|The traffic light is red.|🔴
+blau|blue||Der Himmel ist blau.|The sky is blue.|🔵
+grün|green||Der Park ist im Mai sehr grün.|The park is very green in May.|🟢
+gelb|yellow||Die U-Bahn in Berlin ist gelb.|The underground in Berlin is yellow.|🟡
+schwarz|black||Ich trinke den Kaffee schwarz.|I drink my coffee black.|⚫
+weiß|white||Der Schnee ist weiß.|The snow is white.|⚪
+die Größe|size|die Größen|Welche Größe haben Sie?|What size are you?|📏
+tragen (trägt)|to wear||Sie trägt gern Kleider.|She likes wearing dresses.|💃
+anprobieren|to try on||Kann ich das Hemd anprobieren?|Can I try on the shirt?|🪞
+passen|to fit||Die Jacke passt mir nicht.|The jacket doesn't fit me.|🧩
+gefallen (gefällt)|to please, like||Das Kleid gefällt mir sehr.|I really like the dress.|😍
+die Umkleidekabine|changing room|die Umkleidekabinen|Wo ist die Umkleidekabine?|Where is the changing room?|🚪
+eng|tight||Die Jeans ist zu eng.|The jeans are too tight.|🤏
+schick|smart, chic||Du siehst heute schick aus!|You look smart today!|✨
+dies-|this||Dieser Mantel ist schön.|This coat is beautiful.|👉
+## 15
+das Wetter|weather||Wie ist das Wetter heute?|What's the weather like today?|🌦️
+die Sonne|sun||Die Sonne scheint.|The sun is shining.|☀️
+der Regen|rain||Ich mag keinen Regen.|I don't like rain.|🌧️
+regnen|to rain||Es regnet schon wieder.|It's raining again.|☔
+der Schnee|snow||Im Januar gibt es viel Schnee.|There's a lot of snow in January.|❄️
+schneien|to snow||In den Bergen schneit es.|It's snowing in the mountains.|🌨️
+der Wind|wind|die Winde|Der Wind ist heute stark.|The wind is strong today.|💨
+die Wolke|cloud|die Wolken|Ich sehe keine Wolke.|I don't see any cloud.|☁️
+sonnig|sunny||Morgen ist es sonnig.|It will be sunny tomorrow.|🌞
+bewölkt|cloudy||Der Himmel ist bewölkt.|The sky is cloudy.|🌥️
+windig|windy||An der Nordsee ist es windig.|It's windy at the North Sea.|🌬️
+warm|warm||Im Mai ist es schon warm.|In May it's already warm.|🌤️
+das Grad|degree|die Grade|Heute sind es zwanzig Grad.|It's twenty degrees today.|🌡️
+die Jahreszeit|season|die Jahreszeiten|Welche Jahreszeit magst du?|Which season do you like?|🍂
+der Frühling|spring|die Frühlinge|Im Frühling blühen die Blumen.|In spring the flowers bloom.|🌷
+der Herbst|autumn|die Herbste|Im Herbst regnet es oft.|In autumn it often rains.|🍁
+der Winter|winter|die Winter|Im Winter ist es kalt.|In winter it's cold.|⛄
+der Monat|month|die Monate|Ein Monat hat vier Wochen.|A month has four weeks.|🗓️
+das Datum|date|die Daten|Welches Datum ist heute?|What's the date today?|📅
+das Fest|festival, party|die Feste|Das Fest ist im August.|The festival is in August.|🎊
+feiern|to celebrate||Wir feiern heute zusammen.|We're celebrating together today.|🥂
+der Geburtstag|birthday|die Geburtstage|Alles Gute zum Geburtstag!|Happy birthday!|🎂
+Weihnachten|Christmas||Weihnachten ist im Dezember.|Christmas is in December.|🎄
+Ostern|Easter||Ostern ist im Frühling.|Easter is in spring.|🐣
+das Feuerwerk|fireworks|die Feuerwerke|An Silvester gibt es ein Feuerwerk.|There are fireworks on New Year's Eve.|🎆
+das Kostüm|costume|die Kostüme|Dein Kostüm ist lustig!|Your costume is funny!|🎭
+als|than||Berlin ist größer als Bonn.|Berlin is bigger than Bonn.|⚖️
+so … wie|as … as||Heute ist es so kalt wie gestern.|Today it's as cold as yesterday.|🟰
+besser|better||Mein Deutsch ist jetzt besser.|My German is better now.|📈
+mehr|more||Im Sommer gibt es mehr Sonne.|In summer there is more sun.|➕
+## 16
+der Urlaub|holiday, vacation|die Urlaube|Im Juli mache ich Urlaub.|I'm going on holiday in July.|🏖️
+die Ferien (Pl.)|holidays (school)||Die Kinder haben Ferien.|The children are on holiday.|🎒
+die Reise|trip, journey|die Reisen|Die Reise war wunderschön.|The trip was wonderful.|🧳
+reisen|to travel||Ich reise gern allein.|I like travelling alone.|🌍
+das Hotel|hotel|die Hotels|Das Hotel ist direkt am Meer.|The hotel is right by the sea.|🏨
+der Strand|beach|die Strände|Wir liegen am Strand.|We are lying on the beach.|🏖️
+das Meer|sea|die Meere|Ich schwimme gern im Meer.|I like swimming in the sea.|🌊
+der See|lake|die Seen|Der See ist klar und kalt.|The lake is clear and cold.|🏞️
+die Berge (Pl.)|mountains||Im Winter fahren wir in die Berge.|In winter we go to the mountains.|⛰️
+die Altstadt|old town|die Altstädte|Wir gehen durch die Altstadt.|We walk through the old town.|🏘️
+der Koffer|suitcase|die Koffer|Mein Koffer ist zu schwer.|My suitcase is too heavy.|🧳
+der Rucksack|backpack|die Rucksäcke|Ich suche meinen Rucksack.|I'm looking for my backpack.|🎒
+die Sonnenbrille|sunglasses|die Sonnenbrillen|Ich brauche eine neue Sonnenbrille.|I need new sunglasses.|🕶️
+die Kamera|camera|die Kameras|Ich reise nie ohne meine Kamera.|I never travel without my camera.|📷
+packen|to pack||Hast du schon gepackt?|Have you packed yet?|📦
+fliegen|to fly||Wir fliegen nach Spanien.|We're flying to Spain.|✈️
+buchen|to book||Ich möchte ein Zimmer buchen.|I would like to book a room.|💻
+besichtigen|to visit (sights)||Wir wollen das Schloss besichtigen.|We want to visit the castle.|🏰
+klettern|to climb||Er klettert gern in den Alpen.|He likes climbing in the Alps.|🧗
+campen|to camp||Im Sommer campen wir am See.|In summer we camp by the lake.|🏕️
+die Postkarte|postcard|die Postkarten|Ich schreibe dir eine Postkarte.|I'll write you a postcard.|📮
+Viele Grüße|Best wishes||Viele Grüße aus Hamburg, deine Lyna|Best wishes from Hamburg, yours, Lyna|💌
+wollen (will)|to want||Ich will ans Meer fahren.|I want to go to the sea.|🎯
+für|for||Das Geschenk ist für dich.|The present is for you.|🎁
+durch|through||Wir gehen durch den Park.|We walk through the park.|🚶
+gegen|against||Heute spielt Bayern gegen Dortmund.|Today Bayern is playing against Dortmund.|🆚
+mich / dich|me / you||Ich rufe dich an. – Ja, ruf mich an!|I'll call you. – Yes, call me!|👉
+ihn|him / it (m.)||Der Rucksack? Ich sehe ihn nicht.|The backpack? I don't see it.|👈
+uns / euch|us / you (pl.)||Wir besuchen euch im Juli.|We'll visit you in July.|👥
