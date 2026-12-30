@@ -3,7 +3,7 @@ import webpush from 'npm:web-push@3.6.7';
 import { calendar, goodTz, localNow, reminder } from './lib.ts';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
-const SITE = 'https://wa1l.github.io/Lyna-s-Plan/';
+const SITE = 'https://lyna-s-plan-docs.vercel.app/';
 // The plan comes from the website itself, so editing plan.js is enough.
 let plan: any[] = [], planAt = 0;
 async function days() {

@@ -2,7 +2,7 @@
 
 One month of German A1 (31 December 2026 to 30 January 2027) built around two books: *Deutsch A1 – Mein Kursbuch* (Wail) and *Das Leben A1* (Cornelsen). The app only refers to page and track numbers of the books, it does not contain them.
 
-- `docs/` is the website (plain HTML, CSS and JS, served by GitHub Pages, no build step)
+- `docs/` is the website (plain HTML, CSS and JS, served by Vercel from the main branch at https://lyna-s-plan-docs.vercel.app, no build step)
 - `content/vocab.txt`, `content/grammar.txt` are the flashcards. After editing run `node tools/build-cards.mjs`
 - `docs/js/plan.js` is the daily plan, `docs/js/units.js` the Einheiten, `docs/js/videos.js` the daily videos
 - `tools/make-audio.py` pre-records the clips with Fish Audio (needs `FISH_API_KEY` in the environment, never commit it)
