@@ -10,3 +10,13 @@ One month of German A1 (31 December 2026 to 30 January 2027) built around two bo
 - Preview any day by adding `?date=2027-01-06` to the address
 
 Scheduling uses FSRS-7 through [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) 6 (MIT). Fonts: Barlow (OFL). Progress is stored in the browser only.
+
+## Shared progress, voice notes and reminders
+
+Optional: without a code the app works on its own in one browser.
+
+- `supabase/functions/line/` is one server function: progress sync, voice notes that unlock by date, push reminders and calendar feeds. `supabase/schema.sql` is the database. The tables cannot be reached with the public API key.
+- There are two private codes, one for the learner and one for the coach (read-only, plus voice notes). Only their hashes are stored. Open `#/verbinden/<code>` once per device, or type the code under Fortschritt. Never commit a code.
+- Two devices are merged card by card and tick by tick (`docs/js/merge.js`).
+- After editing `docs/js/plan.js`, run `node tools/build-schedule.mjs`. Reminders and calendars read `docs/schedule.json` from the live site.
+- Tests: `node tools/test.mjs`, `node tools/e2e.cjs`, `node tools/e2e-two.cjs`.
