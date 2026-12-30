@@ -10,7 +10,7 @@ import argparse, concurrent.futures as cf, json, os, pathlib, subprocess, sys, t
 VOICE = "90042f762dbf49baa2e7776d011eee6b"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/audio"
-ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int); ap.add_argument("--only", default=""); ap.add_argument("--model", default="s2-pro"); ap.add_argument("--jobs", type=int, default=4)
+ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int); ap.add_argument("--only", default=""); ap.add_argument("--model", default="s2.1-pro-free"); ap.add_argument("--jobs", type=int, default=4)
 a = ap.parse_args()
 texts = json.loads((ROOT / "content/audio-texts.json").read_text())
 only = set(filter(None, a.only.split(",")))

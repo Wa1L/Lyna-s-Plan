@@ -2,7 +2,7 @@ import { UNITS } from './units.js';
 // Task: [minutes, kind, title, detail]. A string "HH:MM" jumps the clock (weekend blocks).
 const R = (m = 15) => [m, 'review', 'Review your due cards', 'Clear what FSRS has ready for today.'];
 const N = (m = 15) => [m, 'new', 'Learn today’s new cards', 'Say each word out loud after the audio.'];
-const V = [10, 'video', 'Watch today’s video', 'Once for the story, then again with subtitles if there is time.'];
+const V = [10, 'video', 'Watch Nicos Weg', 'Today’s short episodes. Once for the story, then again with subtitles.'];
 const B = (m = 10) => [m, 'break', 'Pause', 'Tea, stretch, no phone.'];
 const mk = u => UNITS[u].mk, dl = u => UNITS[u].dl[0];
 const learn = (u, m = 30, extra = '') => [m, 'learn', `Einheit ${u}: opener and grammar`, `Kursbuch p. ${mk(u).open}–${mk(u).gram.split('–').pop()}. ${extra || 'Read the text aloud, then copy the main table by hand.'}`];

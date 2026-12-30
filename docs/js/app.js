@@ -71,9 +71,11 @@ function timetable(d) {
   }).join('')}</ol>`;
 }
 function videoCard(d) {
-  const v = VIDEOS[d.date]; if (!v) return '';
-  return `<section class="panel video" id="video"><h2>Video</h2><button class="yt" data-yt="${v.id}" aria-label="Play video: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span>${ic('video')}</span><i>${v.len}</i></button><h3>${esc(v.title)}</h3><p>${esc(v.note)}</p><a class="link" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Open on YouTube</a></section>`;
+  const v = VIDEOS[d.date]; if (!v) return ''; const e = v.eps[0];
+  return `<section class="panel video" id="video"><h2>Nicos Weg <small>${v.total} min in total</small></h2>${ytBox(e)}<ol class="eps">${v.eps.map((x, i) => `<li><button data-ep="${d.date}|${i}" ${i ? '' : 'aria-current="true"'}><span>${ic('video')}${esc(x.title)}</span><b>${x.len}</b></button></li>`).join('')}</ol><p>${esc(v.note)}</p><a class="link" href="https://www.youtube.com/watch?v=${e.id}" target="_blank" rel="noopener">Open on YouTube</a></section>`;
 }
+const ytBox = e => `<button class="yt" data-yt="${e.id}" aria-label="Play video: ${esc(e.title)}"><img src="https://i.ytimg.com/vi/${e.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.hidden=true"><span>${ic('video')}</span></button>`;
+const ytFrame = id => `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&hl=de" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
 function wailCard(d) {
   if (!d.wail) return '';
   return `<section class="panel wail-card" id="wail"><h2>${ic('wail')} With Wail</h2><p>${esc(d.wail.why)}</p><ol>${d.wail.steps.map(([m, s]) => `<li><b>${m}</b><span>${esc(s)}</span></li>`).join('')}</ol><p class="bring"><b>Bring:</b> ${esc(d.wail.bring)}</p></section>`;
@@ -225,7 +227,7 @@ function route() {
 addEventListener('hashchange', () => { route(); main.focus({ preventScroll: true }); });
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-say],[data-tick],[data-yt],[data-go],[data-act],[data-grade],.skip'); if (!el) return;
+  const el = e.target.closest('[data-say],[data-tick],[data-yt],[data-ep],[data-go],[data-act],[data-grade],.skip'); if (!el) return;
   if (el.matches('.skip')) { e.preventDefault(); return main.focus(); }
   if (el.dataset.say) return audio.play(el.dataset.say, el.dataset.text, el, el.dataset.last === '1' ? (el.dataset.last = '', true) : (el.dataset.last = '1', false));
   if (el.dataset.tick) {
@@ -234,7 +236,8 @@ document.addEventListener('click', e => {
     const d = DAYS.find(x => x.date === date); if (on && db.dayDone(d)) { const nx = DAYS[DAYS.indexOf(d) + 1]; toast(nx ? `Geschafft! Nächster Halt: ${nx.title}` : 'Endstation A1. Herzlichen Glückwunsch, Lyna!'); }
     return;
   }
-  if (el.dataset.yt) { el.outerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1&rel=0&cc_load_policy=1&hl=de" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`; return; }
+  if (el.dataset.yt) { el.outerHTML = ytFrame(el.dataset.yt); return; }
+  if (el.dataset.ep) { const [date, i] = el.dataset.ep.split('|'), e2 = VIDEOS[date].eps[+i], box = el.closest('.video'); $('.yt', box).outerHTML = ytFrame(e2.id); $$('[data-ep]', box).forEach(b => b === el ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); $('a.link', box).href = `https://www.youtube.com/watch?v=${e2.id}`; return; }
   if (el.dataset.go) return $(el.dataset.go)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   if (el.dataset.grade) return answer(+el.dataset.grade);
   const act = el.dataset.act;
