@@ -1,3 +1,4 @@
+import { lang, ask } from './lang.js';
 import { UNITS } from './units.js';
 import { DAYS } from './plan.js';
 import { CARDS } from './cards.js';
@@ -14,10 +15,11 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const main = $('#main');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const D = s => new Date(`${s}T12:00`);
-const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
-const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-const long = s => `${WDL[D(s).getDay()]}, ${D(s).getDate()}. ${MON[D(s).getMonth()]}`;
-const short = s => `${WD[D(s).getDay()]} ${D(s).getDate()}.${D(s).getMonth() + 1}.`;
+const FR = lang === 'fr', WD = FR ? ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'] : ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], WDL = FR ? ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] : ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const MON = FR ? ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] : ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+const long = s => FR ? `${WDL[D(s).getDay()]} ${D(s).getDate() === 1 ? '1er' : D(s).getDate()} ${MON[D(s).getMonth()]}` : `${WDL[D(s).getDay()]}, ${D(s).getDate()}. ${MON[D(s).getMonth()]}`;
+const dm = s => FR ? `${D(s).getDate()}/${D(s).getMonth() + 1}` : `${D(s).getDate()}.${D(s).getMonth() + 1}.`;
+const short = s => `${WD[D(s).getDay()]} ${dm(s)}`;
 const unitName = u => u === 0 ? 'Start' : `Einheit ${u}`;
 const hue = de => /^der .+\/ die /.test(de) ? '' : /^der /.test(de) ? 'der' : /^die /.test(de) ? 'die' : /^das /.test(de) ? 'das' : '';
 const tint = de => esc(de).replace(/(^|\/ |, )(der|die|das)(?= )/g, '$1<span class="$2">$2</span>');
@@ -136,7 +138,7 @@ function viewPlan() {
   ${weeks.map((ds, i) => `<section class="week"><h2>${names[i]}</h2><ol class="line">${ds.map(d => {
     const light = !d.off && !d.cards.length && !d.wail, cls = [d.off ? 'off' : '', d.wail ? d.wail.online ? 'w call' : 'w' : '', light ? 'light' : '', d.date === t ? 'today' : '', db.dayDone(d) ? 'done' : '', d.date < t ? 'past' : ''].join(' ');
     const nCards = d.cards.reduce((a, k) => a + db.deck(k).length, 0);
-    return `<li class="${cls}"><a href="#/tag/${d.date}"><span class="date"><b>${WD[D(d.date).getDay()]}</b>${D(d.date).getDate()}.${D(d.date).getMonth() + 1}.</span><i class="stop">${db.dayDone(d) ? ic('check') : d.wail ? ic(d.wail.online ? 'call' : 'wail') : ''}</i><span class="t"><strong>${esc(d.title)}</strong><small>${esc(d.tag)}</small></span><span class="m">${d.off ? '' : `${dur(d.minutes)}${nCards ? ` · ${nCards} new cards` : ''}`}</span></a></li>`;
+    return `<li class="${cls}"><a href="#/tag/${d.date}"><span class="date"><b>${WD[D(d.date).getDay()]}</b>${dm(d.date)}</span><i class="stop">${db.dayDone(d) ? ic('check') : d.wail ? ic(d.wail.online ? 'call' : 'wail') : ''}</i><span class="t"><strong>${esc(d.title)}</strong><small>${esc(d.tag)}</small></span><span class="m">${d.off ? '' : `${dur(d.minutes)}${nCards ? ` · ${nCards} new cards` : ''}`}</span></a></li>`;
   }).join('')}</ol></section>`).join('')}</div>`;
 }
 
@@ -259,6 +261,7 @@ function celebrate() {
   $('.won')?.remove(); const el = document.createElement('dialog'); el.className = 'won'; el.innerHTML = `<h2>${got.length > 1 ? 'Neue Stempel!' : 'Neuer Stempel!'}</h2><div>${got.map(i => stamp(UNITS[i])).join('')}</div><p>${got.map(unitName).join(', ')}: geschafft!</p><form method="dialog"><button class="btn">Weiter</button></form>`; el.onclose = () => el.remove(); document.body.append(el); el.showModal();
 }
 if (db.coach) { const n = $('[data-nav=progress]'); n.href = '#/wail'; n.lastChild.textContent = 'Für Wail'; }
+{ const b = $('.me'), n = db.conn ? db.conn.role === 'coach' ? 'W' : 'L' : ''; if (n) b.textContent = n; b.onclick = () => two.account(X); }
 let trip = 0;
 function route(quiet) {
   const me = ++trip, stay = () => me === trip;
@@ -275,8 +278,9 @@ sy.onSync(news => { if (news && !sess && !document.body.classList.contains('stud
 addEventListener('hashchange', () => { route(); main.focus({ preventScroll: true }); });
 
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-catch],[data-say],[data-tick],[data-yt],[data-ep],[data-go],[data-act],[data-grade],.skip'); if (!el) return;
+  const el = e.target.closest('[data-lang],[data-catch],[data-say],[data-tick],[data-yt],[data-ep],[data-go],[data-act],[data-grade],.skip'); if (!el) return;
   if (el.matches('.skip')) { e.preventDefault(); return main.focus(); }
+  if (el.dataset.lang) return two.switchLang(el.dataset.lang);
   if (el.dataset.say) return audio.play(el.dataset.say, el.dataset.text, el, el.dataset.last === '1' ? (el.dataset.last = '', true) : (el.dataset.last = '1', false));
   if (el.dataset.tick) {
     const [date, i] = el.dataset.tick.split('|'); db.toggle(date, +i); const on = db.doneOf(date).includes(+i);
@@ -287,7 +291,7 @@ document.addEventListener('click', e => {
   if (el.dataset.catch) {
     const k = el.dataset.catch; if (k === 'spread') { db.move(db.proposal().placed); toast('Done. You will find it under “Nachholen”.'); }
     if (k === 'did') db.missed().forEach(m => db.toggle(m.d.date, m.x.i, true));
-    if (k === 'skip') { if (!confirm('Skip these tasks for good? You can still tick them off later.')) return; db.move(db.missed().map(m => ({ k: m.k, to: 0 }))); }
+    if (k === 'skip') { if (!ask('Skip these tasks for good? You can still tick them off later.')) return; db.move(db.missed().map(m => ({ k: m.k, to: 0 }))); }
     return route(true);
   }
   if (el.dataset.yt) { el.outerHTML = ytFrame(el.dataset.yt); return; }
@@ -298,7 +302,7 @@ document.addEventListener('click', e => {
   if (act === 'flip') flip();
   if (act === 'undo') sess?.undo?.();
   if (act === 'export') { const u = URL.createObjectURL(new Blob([JSON.stringify(db.state)], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = `linie-a1-${db.today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e3); toast('Backup saved'); }
-  if (act === 'wipe' && confirm(`Delete all card progress and ticks${sy.live() ? ' on all your devices' : ''}? This cannot be undone.`)) { db.wipe(); location.reload(); }
+  if (act === 'wipe' && ask(`Delete all card progress and ticks${sy.live() ? ' on all your devices' : ''}? This cannot be undone.`)) { db.wipe(); location.reload(); }
 });
 document.addEventListener('change', async e => {
   const el = e.target;

@@ -1,5 +1,6 @@
 // Talks to the server function. Works only when someone is signed in; the app never depends on it.
 import * as db from './store.js';
+import { lang } from './lang.js';
 export const API = 'https://dfcmhvohyhchixsjtteq.supabase.co/functions/v1/line';
 export const tz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch { return 'UTC'; } };
 export async function call(a, body = {}, code = db.conn?.code) {
@@ -40,9 +41,12 @@ export async function notes(force) { if (!live()) return { notes: [], locked: []
 export const canPush = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 export const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export async function pushState() { if (!canPush()) return 'no'; if (Notification.permission === 'denied') return 'denied'; const r = await navigator.serviceWorker.getRegistration(); return (await r?.pushManager.getSubscription()) ? 'on' : 'off'; }
+// The worker reads the language of the reminders from its own address.
+const SW = lang === 'fr' ? 'sw.js?l=fr' : 'sw.js';
+if (live() && canPush()) navigator.serviceWorker.getRegistration().then(r => { const w = r?.active || r?.waiting || r?.installing; if (w && w.scriptURL !== new URL(SW, location.href).href) navigator.serviceWorker.register(SW); }).catch(() => {});
 export async function pushOn() {
   if (await Notification.requestPermission() !== 'granted') throw new Error('denied');
-  await navigator.serviceWorker.register('sw.js'); const reg = await navigator.serviceWorker.ready, { key } = await call('push-key');
+  await navigator.serviceWorker.register(SW); const reg = await navigator.serviceWorker.ready, { key } = await call('push-key');
   const raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: raw });
   try { await call('sub', { sub: sub.toJSON() }); } catch (e) { await sub.unsubscribe(); throw e; }

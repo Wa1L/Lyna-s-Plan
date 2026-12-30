@@ -1,4 +1,5 @@
 // Everything for two: signing in, Wail's page, voice notes, reminders and calendars.
+import { ask, lang, setLang } from './lang.js';
 import * as db from './store.js';
 import * as sy from './sync.js';
 import * as wr from './writing.js';
@@ -34,10 +35,10 @@ export function wireLinks(x) {
   const draw = () => {
     if (!s) return; const st = sy.status;
     s.innerHTML = db.isPreview ? '<p>This is a preview. Nothing here is saved to the real plan.</p>' : sy.live()
-      ? `<p>${db.coach ? 'Signed in as <b>Wail</b>. You see Lyna’s progress and cannot change it.' : 'Signed in as <b>Lyna</b>. Your progress is saved online and shared with your other devices. Wail can see your streak, ticks and hardest words.'}</p><p class="soft">${st.error === 'code' ? 'You need to <a class="link" href="#/anmelden">sign in again</a>. Everything is still saved here.' : st.error ? 'Offline right now. Everything is saved here and will sync later.' : st.at ? `Synced ${ago(st.at)}.` : 'Syncing…'}</p><div class="row"><button class="btn line" data-t="sync">Sync now</button><button class="link danger" data-t="off">Sign out</button></div>`
+      ? `<p>${db.coach ? 'Signed in as <b>Wail</b>. You see Lyna’s progress and cannot change it.' : 'Signed in as <b>Lyna</b>. Your progress is saved online and shared with your other devices. Wail can see your streak, ticks and hardest words.'}</p><p class="soft">${st.error === 'code' ? 'You need to <a class="link" href="#/anmelden">sign in again</a>. Everything is still saved here.' : st.error ? 'Offline right now. Everything is saved here and will sync later.' : st.at ? `Synced ${ago(st.at)}.` : 'Syncing…'}</p><div class="row"><button class="btn line" data-t="sync">Sync now</button><button class="link danger" data-t="off">Log out</button></div>`
       : `<p>Sign in to keep the same progress on every device.</p><a class="btn" href="#/anmelden">Sign in</a>`;
   };
-  draw(); if (s) { sy.onSync(() => s.isConnected && draw()); s.onclick = async e => { const t = e.target.closest('[data-t]')?.dataset.t; if (t === 'sync') { await sy.sync(); x.toast(sy.status.error ? 'Could not sync right now' : 'Synced'); } if (t === 'off' && confirm('Sign out on this device? The progress stays saved.')) { if (!db.coach && db.conn.dirty) await sy.sync(); await sy.signOut(); location.hash = '#/'; location.reload(); } }; }
+  draw(); if (s) { sy.onSync(() => s.isConnected && draw()); s.onclick = async e => { const t = e.target.closest('[data-t]')?.dataset.t; if (t === 'sync') { await sy.sync(); x.toast(sy.status.error ? 'Could not sync right now' : 'Synced'); } if (t === 'off') logOut(); }; }
   const push = async () => {
     if (!p) return; const st = await sy.pushState(); if (!p.isConnected) return;
     const what = db.coach ? 'A message 20 minutes before each lesson, with Lyna’s streak and hardest words.' : 'Weeknights at 18:55 and weekends at 9:55, five minutes before your first train. Nothing on your day off or when you are already done.';
@@ -46,11 +47,22 @@ export function wireLinks(x) {
   }; push();
   const sh = x.$('[data-share-cal]'); if (sh) sh.onclick = async () => { const url = sy.calUrl('lessons', sy.status.learnerTz || undefined).replace('https:', 'webcal:'), text = `Deutsch mit Wail: add our lessons to your calendar\n${url}`; try { navigator.share ? await navigator.share({ title: 'Deutsch mit Wail', text }) : (await navigator.clipboard.writeText(text), x.toast('Copied. Paste it in a message to Lyna.')); } catch { /* closed */ } };
 }
+export async function logOut() { if (!ask('Log out on this device? The progress stays saved.')) return; if (!db.coach && db.conn.dirty) await sy.sync(); await sy.signOut(); location.hash = '#/'; location.reload(); }
+export function switchLang(l) { if (l === lang) return; setLang(l); location.reload(); }
+const LANGS = `<div class="langs" translate="no">${[['fr', 'Français', 'tout en français'], ['de', 'Deutsch', 'help in English']].map(([k, n, h]) => `<button type="button" lang="${k}" data-lang="${k}" aria-pressed="${k === lang}"><b>${n}</b><small>${h}</small></button>`).join('')}</div>`;
+/** Behind the round button at the top: who is signed in, language, log out. */
+export function account(x) {
+  const on = sy.live(), d = document.createElement('dialog'); d.className = 'acct';
+  d.innerHTML = `<form method="dialog"><button class="round" aria-label="Close">${x.ic('x')}</button></form><h2>Account</h2>${on ? `<p><span>Signed in as</span> <b>${db.coach ? 'Wail' : 'Lyna'}</b></p>` : '<p>You are not signed in. Your progress stays in this browser only.</p>'}<h3>Language</h3>${LANGS}${on ? '<button class="btn line" data-out>Log out</button>' : '<a class="btn" href="#/anmelden">Sign in</a>'}`;
+  d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d || e.target.closest('a')) d.close(); }; document.body.append(d); d.showModal();
+  const o = d.querySelector('[data-out]'); if (o) o.onclick = logOut;
+}
+
 /** The sign-in screen. Tap a name, type the password. */
 export function loginView(x) {
   const last = db.conn?.role === 'coach' ? 'wail' : db.conn ? 'lyna' : '';
-  x.main.innerHTML = `<div class="login"><form class="panel"><span class="roundel" aria-hidden="true">A1</span><h1>Willkommen!</h1><fieldset class="who"><legend>Who is travelling today?</legend>${['Lyna', 'Wail'].map(n => `<label><input type="radio" name="who" value="${n.toLowerCase()}" ${last === n.toLowerCase() ? 'checked' : ''} required><span><i aria-hidden="true">${n[0]}</i>${n}</span></label>`).join('')}</fieldset>
-    <input class="sr" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" value="${last}"><label class="pw">Password<input type="password" name="pw" autocomplete="current-password" maxlength="72" required></label><p class="err" role="alert"></p><button class="btn">Sign in</button><button type="button" class="link" data-guest>Look around without signing in</button></form></div>`;
+  x.main.innerHTML = `<div class="login"><form class="panel"><span class="roundel" aria-hidden="true">A1</span><h1>${lang === 'fr' ? 'Bienvenue\u00a0!' : 'Willkommen!'}</h1><fieldset class="who"><legend>Who is travelling today?</legend>${['Lyna', 'Wail'].map(n => `<label><input type="radio" name="who" value="${n.toLowerCase()}" ${last === n.toLowerCase() ? 'checked' : ''} required><span><i aria-hidden="true">${n[0]}</i>${n}</span></label>`).join('')}</fieldset>
+    <input class="sr" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" value="${last}"><label class="pw">Password<input type="password" name="pw" autocomplete="current-password" maxlength="72" required></label><p class="err" role="alert"></p><button class="btn">Sign in</button><button type="button" class="link" data-guest>Look around without signing in</button>${LANGS}</form></div>`;
   const f = x.$('.login form'), err = f.querySelector('.err'), btn = f.querySelector('.btn');
   f.onchange = e => { if (e.target.name === 'who') { f.username.value = e.target.value; f.pw.focus(); } };
   f.querySelector('[data-guest]').onclick = () => { db.setGuest(true); location.hash === '#/anmelden' ? location.hash = '#/' : x.route(); };
@@ -73,7 +85,7 @@ async function toWrite(x) {
   box.hidden = false; box.innerHTML = `<h2>Schreibecke</h2>${w.length ? `<ul class="tasks">${w.map(t => { const k = TASKS.find(z => z.id === t.task); return `<li><a href="#/schreiben/${x.esc(t.task)}"><span><strong>${x.esc(k?.title || t.task)}</strong><small>Sent ${ago(+new Date(t.sent_at))}</small></span><b class="chip hot">To correct</b></a></li>`; }).join('')}</ul>` : '<p class="soft">Nothing to correct right now.</p>'}<a class="link" href="#/schreiben">All texts</a>`;
 }
 export function wailView(x) {
-  if (!db.coach) { x.main.innerHTML = `<div class="wrap page"><header class="ph"><h1>Für Wail</h1><p>This page needs Wail’s code.</p></header>${linkBlocks()}</div>`; return wireLinks(x); }
+  if (!db.coach) { x.main.innerHTML = `<div class="wrap page"><header class="ph"><h1>Für Wail</h1><p>Sign in as Wail to see this page.</p></header>${linkBlocks()}</div>`; return wireLinks(x); }
   const t = db.today(), next = x.DAYS.find(d => d.wail && d.date >= t), day = x.DAYS.find(d => d.date === t), pct = d => { const it = d.items.filter(i => i.kind !== 'break'); return it.length ? Math.round(it.filter(i => db.doneOf(d.date).includes(i.i)).length / it.length * 100) : 0; };
   const st = x.deckStat(() => true), W = next?.items.find(i => i.kind === 'wail'), last = db.state.log.at(-1)?.[0];
   x.main.innerHTML = `<div class="wrap page"><header class="ph"><h1>Lynas Woche</h1><p>${last ? `Last cards ${ago(last)}.` : 'No cards yet.'}</p></header>
@@ -104,5 +116,5 @@ function recorder(x) {
   f.querySelector('[type=file]').onchange = e => { const b = e.target.files[0]; if (!b) return; if (b.size > 6e6) return x.toast('That file is too big. The limit is 6 MB.'); have(b, 0); au.onloadedmetadata = () => { if (isFinite(au.duration)) secs = Math.round(au.duration); }; };
   const show = async force => { try { const { notes } = await sy.notes(force); if (list.isConnected) list.innerHTML = notes.map(n => noteItem(n, x, true)).join(''); } catch { if (list.isConnected) list.innerHTML = '<li>Could not load the voice notes.</li>'; } };
   f.onsubmit = async e => { e.preventDefault(); if (!blob) return; sb.disabled = true; const d = new FormData(); d.set('file', blob, 'note'); d.set('title', f.title.value); d.set('unlock_on', f.day.value); d.set('secs', secs); try { await sy.call('', d); x.toast('Saved. Lyna will hear it on that day.'); f.reset(); au.hidden = true; blob = null; await show(true); } catch (er) { sb.disabled = false; x.toast(er.message === 'type' ? 'That audio format is not supported. Try M4A or MP3.' : 'Could not save it. Please try again.'); } };
-  list.onclick = async e => { if (!e.target.matches('[data-del]') || !confirm('Delete this voice note?')) return; try { await sy.call('note-del', { id: e.target.closest('li').dataset.note }); } catch { x.toast('Could not delete it'); } show(true); }; show();
+  list.onclick = async e => { if (!e.target.matches('[data-del]') || !ask('Delete this voice note?')) return; try { await sy.call('note-del', { id: e.target.closest('li').dataset.note }); } catch { x.toast('Could not delete it'); } show(true); }; show();
 }

@@ -44,4 +44,13 @@ const X = await import('../docs/js/exam.js'), { CLIPS } = await import('../docs/
 for (const t of X.TESTS) { assert.ok(links.some(l => l[0] === `#/test/${t.id}` && l[1] === t.date)); assert.ok(X.TASKS.some(k => k.id === t.task && k.from === t.date)); for (const c of CLIPS[t.id]) assert.ok(fs.existsSync(new URL(`../docs/audio/${c}.mp3`, import.meta.url))); for (const q of [...t.hoeren, ...t.lesen]) assert.ok(q.opts[q.ok]); }
 for (const [l, date] of links) if (l.includes('schreiben')) assert.equal(X.TASKS.find(k => l.endsWith('/' + k.id))?.from, date, l);
 const m2 = merge(dev({ moves: { 'a|1': ['x', 5] }, stamps: { 1: 100 }, tests: { 1: { ts: 1 } } }), dev({ moves: { 'a|1': [0, 9] }, stamps: { 1: 200, 2: 50 }, tests: { 1: { ts: 2 } } })); assert.deepEqual([m2.moves['a|1'][0], m2.stamps[1], m2.stamps[2], m2.tests[1].ts], [0, 100, 50, 2]);
+// French: every card and every text of the plan and the tests has a translation, and no German to learn is translated
+{
+  const F = await import('../docs/js/fr.js'), L = await import('../docs/js/lang.js'), { CARDS_FR } = await import('../docs/js/fr-cards.js'), P = await import('../docs/js/plan.js'), X = await import('../docs/js/exam.js'), C = (await import('../docs/js/cards.js')).CARDS, { UNITS: Us } = await import('../docs/js/units.js'), { VIDEOS: Vs } = await import('../docs/js/videos.js'), as = (await import('node:assert/strict')).default;
+  as.deepEqual(C.filter(c => !CARDS_FR[c.id]?.[0]).map(c => c.id), []); as.equal(Object.keys(CARDS_FR).length, C.length); as.equal(F.UNITS_FR.length, Us.length); as.equal(F.VIDEO_NOTES.length, Object.keys(Vs).length);
+  Us.forEach((u, i) => { as.equal(F.UNITS_FR[i].goals.length, u.goals.length); as.equal(F.UNITS_FR[i].grammar.length, u.grammar.length); });
+  const all = [...P.DAYS.flatMap(d => [d.tag, ...d.items.flatMap(x => [x.title, x.detail]), ...(d.wail ? [d.wail.why, d.wail.bring, ...d.wail.steps.map(s => s[1])] : [])]), ...X.TASKS.map(t => t.en), ...X.TESTS.flatMap(t => [t.units, ...t.speak.map(s => s[1])])];
+  as.deepEqual([...new Set(all)].filter(t => /\b(the|and|your|you|with|of|to|what|write|read|then|for|about|only|first|speak|look|call|homework|dictation)\b/i.test(L.text(F, t))), []);
+  as.deepEqual([...Us.map(u => u.title), ...P.DAYS.map(d => d.title), ...X.TASKS.map(t => t.title)].filter(t => Object.hasOwn(F.UI, t)), []);
+}
 console.log('all ok');

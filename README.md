@@ -4,6 +4,7 @@ One month of German A1 (31 December 2026 to 30 January 2027) built around two bo
 
 - `docs/` is the website (plain HTML, CSS and JS, served by Vercel from the main branch at https://lyna-s-plan-docs.vercel.app, no build step)
 - `content/vocab.txt`, `content/grammar.txt` are the flashcards. After editing run `node tools/build-cards.mjs`
+- Two versions: German with English help, and French. The French texts are `docs/js/fr.js` (interface, plan, units, videos, tests) and `content/fr-cards.txt` (cards; after editing run `node tools/build-fr.mjs`). `docs/js/lang.js` puts them in place. `node tools/test.mjs` reports plan or card texts without French
 - `docs/js/plan.js` is the daily plan, `docs/js/units.js` the Einheiten, `docs/js/videos.js` the daily videos
 - `tools/make-audio.py` pre-records the clips with Fish Audio (needs `FISH_API_KEY` in the environment, never commit it)
 - `node tools/test.mjs` checks the plan and simulates the whole month
@@ -20,4 +21,4 @@ Optional: without signing in the app works on its own in one browser.
 - Two devices are merged card by card and tick by tick (`docs/js/merge.js`).
 - After editing `docs/js/plan.js`, run `node tools/build-schedule.mjs`. Reminders and calendars read `docs/schedule.json` from the live site.
 - `docs/js/exam.js` holds the writing tasks and the three mini-tests. After changing a listening text run `node tools/build-cards.mjs`, then `tools/make-audio.py`.
-- Tests: `node tools/test.mjs`, `node tools/e2e.cjs`, `node tools/e2e-two.cjs`, `node tools/e2e-new.cjs`.
+- Tests: `node tools/test.mjs`, `node tools/e2e.cjs`, `node tools/e2e-two.cjs`, `node tools/e2e-new.cjs`, `node tools/e2e-fr.cjs`.

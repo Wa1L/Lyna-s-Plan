@@ -1,4 +1,5 @@
 // Writing corner (Lyna writes, Wail corrects) and the weekly mini-tests.
+import { ask, locale } from './lang.js';
 import * as db from './store.js';
 import * as sy from './sync.js';
 import * as audio from './audio.js';
@@ -20,7 +21,7 @@ const UML = `<div class="uml">${['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'].map(x
 const umlauts = (box, get) => { box.onclick = e => { const u = e.target.dataset.u, t = get(); if (!u || !t) return; t.setRangeText(u, t.selectionStart, t.selectionEnd, 'end'); t.focus(); t.dispatchEvent(new Event('input', { bubbles: true })); }; };
 const tokens = s => s.trim().replace(/\n+/g, ' \n ').split(/ +/);
 const marked = (x, mine, fixed) => diff(tokens(fixed), tokens(mine)).map(([w, k]) => w === '\n' ? '<br>' : k === 'ok' ? x.esc(w) : k === 'miss' ? `<ins>${x.esc(w)}</ins>` : `<del>${x.esc(w)}</del>`).join(' ');
-const when = s => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const when = s => new Date(s).toLocaleDateString(locale, { day: 'numeric', month: 'short' });
 const paper = (x, s) => `<p class="paper" lang="de">${x.esc(s).replace(/\n/g, '<br>')}</p>`;
 const drafts = () => local('drafts') || {}, setDraft = (id, v) => { const d = drafts(); if (v) d[id] = v; else delete d[id]; local('drafts', d); };
 const result = (x, t) => `<article class="panel text"><header><h3>${waiting(t) ? 'Sent' : 'Corrected'} <small>${when(t.fixed_at || t.sent_at)}</small></h3>${waiting(t) ? '' : `<b class="pts">${+t.points}<small> of 10</small></b>`}</header>${waiting(t) ? paper(x, t.body) : `<p class="paper diff" lang="de">${marked(x, t.body, t.fixed)}</p>${t.body.trim() === t.fixed.trim() ? '<p class="verdict good">No mistakes. Wunderbar!</p>' : '<p class="soft">Red was wrong or extra, green is how it should be.</p>'}${t.comment ? `<p class="note"><b>Wail:</b> ${x.esc(t.comment)}</p>` : ''}`}</article>`;
@@ -112,9 +113,9 @@ function run(x, t, s, stay) {
   if (s.step === 2) { const n = () => { x.$('[data-n]').textContent = `${wordCount(f.text.value)} of about ${k.words} words`; }; n(); let field = f.text; f.addEventListener('focusin', e => { if (e.target.matches('input,textarea')) field = e.target; }); f.addEventListener('input', () => { s.text = f.text.value; s.f = t.form.fields.map((_, i) => f[`f${i}`].value.trim()); keep(); n(); }); umlauts(x.$('.uml'), () => field); }
   f.onsubmit = async e => {
     e.preventDefault(); const list = [t.hoeren, t.lesen][s.step], a = [s.h, s.l][s.step], open = list ? list.filter((_, i) => a[i] === undefined).length : 0;
-    if (open && !confirm(`${open} ${open > 1 ? 'answers are' : 'answer is'} still empty. Continue anyway?`)) return;
+    if (open && !ask(`${open} ${open > 1 ? 'answers are' : 'answer is'} still empty. Continue anyway?`)) return;
     if (s.step < 2) { s.step++; keep(); return run(x, t, s, stay); }
-    if (!s.text.trim() && !confirm('Your text is still empty. Finish anyway?')) return;
+    if (!s.text.trim() && !ask('Your text is still empty. Finish anyway?')) return;
     const r = { h: t.hoeren.map((_, i) => s.h[i] ?? null), l: t.lesen.map((_, i) => s.l[i] ?? null), f: t.form.fields.map((_, i) => s.f[i] || '') };
     r.hp = r.h.filter((v, i) => v === t.hoeren[i].ok).length; r.lp = r.l.filter((v, i) => v === t.lesen[i].ok).length; r.fp = r.f.filter((v, i) => formOk(t.form.fields[i], v)).length;
     db.saveTest(t.id, r); db.tickLink(`#/test/${t.id}`); local(KEY, null); let msg = 'Test finished!';
