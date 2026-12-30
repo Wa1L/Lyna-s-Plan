@@ -19,4 +19,5 @@ Optional: without a code the app works on its own in one browser.
 - There are two private codes, one for the learner and one for the coach (read-only, plus voice notes). Only their hashes are stored. Open `#/verbinden/<code>` once per device, or type the code under Fortschritt. Never commit a code.
 - Two devices are merged card by card and tick by tick (`docs/js/merge.js`).
 - After editing `docs/js/plan.js`, run `node tools/build-schedule.mjs`. Reminders and calendars read `docs/schedule.json` from the live site.
-- Tests: `node tools/test.mjs`, `node tools/e2e.cjs`, `node tools/e2e-two.cjs`.
+- `docs/js/exam.js` holds the writing tasks and the three mini-tests. After changing a listening text run `node tools/build-cards.mjs`, then `tools/make-audio.py`.
+- Tests: `node tools/test.mjs`, `node tools/e2e.cjs`, `node tools/e2e-two.cjs`, `node tools/e2e-new.cjs`.

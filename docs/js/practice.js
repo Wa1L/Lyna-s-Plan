@@ -30,16 +30,21 @@ export function game({ main, $, $$, esc, ic, sayBtn, tint, DAYS }) {
 
 const words = s => s.replace(/[„“"]/g, '').split(/[\s–]+/).map(w => w.replace(/[.,!?…:;]/g, '')).filter(Boolean);
 const low = w => w.toLocaleLowerCase('de').normalize('NFC');
-/** Word-by-word comparison (longest common subsequence). Capital letters are pointed out but not counted as wrong. */
-export function compare(want, got) {
-  const a = words(want), b = words(got), L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = low(a[i]) === low(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  const out = []; let i = 0, j = 0, caps = false;
+/** Longest common subsequence: [word, 'ok' | 'miss' (only in a) | 'extra' (only in b)]. */
+export function diff(a, b, key = w => w) {
+  const L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = key(a[i]) === key(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = []; let i = 0, j = 0;
   while (i < a.length || j < b.length) {
-    if (i < a.length && j < b.length && low(a[i]) === low(b[j])) { if (a[i] !== b[j]) caps = true; out.push([a[i], 'ok']); i++; j++; }
+    if (i < a.length && j < b.length && key(a[i]) === key(b[j])) out.push([a[i++], 'ok', b[j++]]);
     else if (j < b.length && (i === a.length || L[i][j + 1] >= L[i + 1][j])) out.push([b[j++], 'extra']); else out.push([a[i++], 'miss']);
   }
-  return { out, ok: out.every(x => x[1] === 'ok'), caps };
+  return out;
+}
+/** Dictation check. Capital letters are pointed out but not counted as wrong. */
+export function compare(want, got) {
+  const d = diff(words(want), words(got), low);
+  return { out: d.map(([w, k]) => [w, k]), ok: d.every(x => x[1] === 'ok'), caps: d.some(x => x[1] === 'ok' && x[0] !== x[2]) };
 }
 export function dictation({ main, $, esc, ic, sayBtn, DAYS }) {
   stop(); const ROUND = 8, pool = db.practisePool('dict', c => c.ex && !/\d/.test(c.ex)), used = []; let n = 0, right = 0, c;
@@ -61,5 +66,33 @@ export function dictation({ main, $, esc, ic, sayBtn, DAYS }) {
     btn.onclick = check; $('form').onsubmit = e => { e.preventDefault(); check(); }; t.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if (!done) check(); } };
   };
   const end = () => { audio.stop(); tickToday('dictation', DAYS); main.innerHTML = `<div class="study end"><div class="fin"><span class="roundel xl">${ic('check')}</span><h1>${right} of ${ROUND} perfect</h1><p>${right === ROUND ? 'Every single word. Wunderbar!' : 'Sentences you missed will come back soon.'}</p><div class="row"><button class="btn" data-more>Another round</button><a class="btn line" href="#/">Back to today</a></div></div></div>`; $('[data-more]').onclick = () => { dictation({ main, $, esc, ic, sayBtn, DAYS }); }; };
+  next();
+}
+
+/* Sentence builder. The first word is given, so there is one natural order. */
+export const buildable = c => { const w = (c.ex || '').split(' '); return w.length >= 4 && w.length <= 9 && !/[.!?:]\s|[–…„“"/]/.test(c.ex); };
+export function builder({ main, $, $$, esc, ic, sayBtn, DAYS, celebrate }) {
+  stop(); const ROUND = 8, pool = db.practisePool('build', buildable), used = []; let n = 0, right = 0;
+  while (used.length < Math.min(ROUND, pool.length)) used.push(pick(pool, used.map(u => u.id))); used.sort((a, b) => a.ex.split(' ').length - b.ex.split(' ').length);
+  const next = () => {
+    const c = used[n]; if (!c) return end();
+    const all = c.ex.split(' '), stopMark = /[.!?]$/.exec(c.ex)?.[0] || '', ws = all.map((w, i) => i === all.length - 1 ? w.replace(/[.!?]$/, '') : w), rest = ws.slice(1).map((w, i) => ({ w, i }));
+    let mix; for (let t = 0; t < 20; t++) { mix = rest.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]); if (mix.some((x, i) => x.w !== rest[i].w)) break; }
+    let line = [], tries = 0, fixed = 0, over = false;
+    main.innerHTML = `<div class="study build"><header><a class="round" href="#/karten" aria-label="Close">${ic('x')}</a><div class="prog"><i style="width:${n / ROUND * 100}%"></i></div><span class="left">${n + 1} of ${used.length}</span></header><article class="card"><p class="meta">Put the words in order</p><div class="face"><p class="en-big">${esc(c.exEn)}</p><div class="slot" lang="de" aria-label="Your sentence"></div><div class="bank" lang="de" aria-label="Words"></div><div class="res" aria-live="polite"></div></div></article><footer><button class="btn wide" data-check>Check</button></footer></div>`;
+    const btn = $('[data-check]'), res = $('.res'), draw = () => {
+      $('.slot').innerHTML = `<span class="tile fix">${esc(ws[0])}</span>${line.map((x, i) => `<button class="tile ${i < fixed ? 'fix' : ''}" data-out="${i}" ${i < fixed || over ? 'disabled' : ''}>${esc(x.w)}</button>`).join('')}<span class="stopm">${stopMark}</span>`;
+      $('.bank').innerHTML = mix.map((x, i) => `<button class="tile" data-in="${i}" ${line.includes(x) || over ? 'disabled' : ''}>${esc(x.w)}</button>`).join(''); btn.disabled = !over && line.length < rest.length;
+    };
+    $('.face').onclick = e => { const b = e.target.closest('[data-in],[data-out]'); if (!b || over) return; if (b.dataset.in) line.push(mix[+b.dataset.in]); else line.splice(+b.dataset.out, 1); res.innerHTML = ''; draw(); if (line.length === rest.length) btn.focus({ preventScroll: true }); };
+    btn.onclick = () => {
+      if (over) { n++; return next(); } tries++; const good = line.every((x, i) => x.w === rest[i].w);
+      if (!good && tries < 2) { fixed = 0; while (line[fixed].w === rest[fixed].w) fixed++; line = line.slice(0, fixed); draw(); res.innerHTML = `<p class="verdict bad">Not quite. ${fixed ? `The first ${fixed + 1} words are right.` : 'Where does the verb go?'} Try once more.</p>`; return; }
+      over = true; const first = good && tries === 1; if (first) right++; db.drill('build', c.id, first); if (good) fixed = line.length; draw(); $('.bank').hidden = true;
+      res.innerHTML = `<p class="verdict ${good ? 'good' : 'bad'}">${good ? 'Richtig!' : 'The usual order is:'}</p>${good ? '' : `<p><b lang="de">${esc(c.ex)}</b></p>`}<div class="row mid">${sayBtn(c.ax, c.ex)}<span class="soft">Say it out loud.</span></div>`; audio.play(c.ax, c.ex, $('.res .say'));
+      btn.textContent = n + 1 < used.length ? 'Next sentence' : 'Finish'; btn.disabled = false; btn.focus({ preventScroll: true });
+    }; draw();
+  };
+  const end = () => { audio.stop(); tickToday('build', DAYS); main.innerHTML = `<div class="study end"><div class="fin"><span class="roundel xl">${ic('check')}</span><h1>${right} of ${used.length} at first try</h1><p>${right === used.length ? 'Perfect word order. Wunderbar!' : 'Remember: the verb is always in position 2, unless it is a yes/no question.'}</p><div class="row"><button class="btn" data-more>Another round</button><a class="btn line" href="#/">Back to today</a></div></div></div>`; $('[data-more]').onclick = () => builder({ main, $, $$, esc, ic, sayBtn, DAYS, celebrate }); };
   next();
 }

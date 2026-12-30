@@ -1,6 +1,8 @@
 // Everything for two: connecting devices, Wail's page, voice notes, reminders and calendars.
 import * as db from './store.js';
 import * as sy from './sync.js';
+import * as wr from './writing.js';
+import { TASKS } from './exam.js';
 const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`; };
 const mmss = s => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
 const noteItem = (n, x, del) => `<li data-note="${x.esc(n.id)}"><div><strong>${x.esc(n.title)}</strong><small>${del ? `${n.unlock_on > db.today() ? 'Unlocks' : 'Unlocked'} ${x.short(n.unlock_on)}${n.heard ? ', heard' : ''}` : x.short(n.unlock_on)}${n.secs ? ` · ${mmss(n.secs)}` : ''}</small></div><audio controls preload="none" src="${x.esc(n.url)}"></audio>${del ? `<button class="link danger" data-del>Delete</button>` : ''}</li>`;
@@ -52,19 +54,27 @@ export function connectView(code, x) {
 }
 
 /* Wail's page */
-const why = h => [h.forgot && `forgot ${h.forgot}×`, h.game && `wrong article ${h.game}×`, h.dict && `misspelt ${h.dict}×`].filter(Boolean).join(', ') || 'often hard';
+const why = h => [h.forgot && `forgot ${h.forgot}×`, h.game && `wrong article ${h.game}×`, h.dict && `misspelt ${h.dict}×`, h.build && `wrong order ${h.build}×`].filter(Boolean).join(', ') || 'often hard';
 export const hardList = (x, type, n = 12) => { const l = db.hardest(type, n); return l.length ? `<ul class="hard">${l.map(h => `<li>${x.sayBtn(h.c.a, type === 'v' ? h.c.de : h.c.ans)}<div><strong>${type === 'v' ? x.tint(h.c.de) : x.esc(h.c.q)}</strong><small>${x.esc(type === 'v' ? h.c.en : h.c.ans)}</small></div><span>${why(h)}</span></li>`).join('')}</ul>` : '<p class="soft">Nothing yet. This fills up after a few evenings of cards.</p>'; };
+const behind = x => { const m = db.missed(), l = db.missed(['wail']), days = [...new Set(m.map(e => e.d.date))]; return m.length || l.length ? `<section class="block"><h2>Still open</h2>${m.length ? `<p>${m.length} task${m.length > 1 ? 's' : ''} from ${days.map(x.short).join(', ')} Lyna can spread them over the next days on her start page.</p>` : ''}${l.length ? `<p>Not ticked off: ${l.map(e => `<a class="link" href="#/tag/${e.d.date}">${x.esc(e.x.title)}, ${x.short(e.d.date)}</a>`).join(' ')}</p>` : ''}</section>` : ''; };
+async function toWrite(x) {
+  const box = x.$('[data-towrite]'), { texts } = await wr.load(true); if (!box.isConnected) return; const w = texts.filter(t => !t.fixed_at);
+  box.hidden = false; box.innerHTML = `<h2>Schreibecke</h2>${w.length ? `<ul class="tasks">${w.map(t => { const k = TASKS.find(z => z.id === t.task); return `<li><a href="#/schreiben/${x.esc(t.task)}"><span><strong>${x.esc(k?.title || t.task)}</strong><small>Sent ${ago(+new Date(t.sent_at))}</small></span><b class="chip hot">To correct</b></a></li>`; }).join('')}</ul>` : '<p class="soft">Nothing to correct right now.</p>'}<a class="link" href="#/schreiben">All texts</a>`;
+}
 export function wailView(x) {
   if (!db.coach) { x.main.innerHTML = `<div class="wrap page"><header class="ph"><h1>Für Wail</h1><p>This page needs Wail’s code.</p></header>${linkBlocks()}</div>`; return wireLinks(x); }
   const t = db.today(), next = x.DAYS.find(d => d.wail && d.date >= t), day = x.DAYS.find(d => d.date === t), pct = d => { const it = d.items.filter(i => i.kind !== 'break'); return it.length ? Math.round(it.filter(i => db.doneOf(d.date).includes(i.i)).length / it.length * 100) : 0; };
   const st = x.deckStat(() => true), W = next?.items.find(i => i.kind === 'wail'), last = db.state.log.at(-1)?.[0];
   x.main.innerHTML = `<div class="wrap page"><header class="ph"><h1>Lynas Woche</h1><p>${last ? `Last cards ${ago(last)}.` : 'No cards yet.'}</p></header>
   <dl class="stats"><div><dt>Days in a row</dt><dd>${db.streak()}</dd></div><div><dt>Done today</dt><dd>${day && !day.off ? `${pct(day)}%` : '–'}</dd></div><div><dt>Cards started</dt><dd>${st.seen}<small> of ${st.n}</small></dd></div><div><dt>Cards waiting</dt><dd>${st.due}</dd></div><div><dt>Speed game best</dt><dd>${db.state.best || '–'}</dd></div></dl>
-  ${next ? `<a class="nextl" href="#/tag/${next.date}"><span class="stop">${x.ic('wail')}</span><span><strong>${x.esc(W.title)}</strong><small>${x.long(next.date)}, ${W.at}${sy.status.learnerTz && sy.status.learnerTz !== sy.tz() ? ` (${x.esc(sy.status.learnerTz.split('/').pop().replace(/_/g, ' '))} time)` : ''}. Open the lesson plan</small></span></a>` : ''}
-  <div class="cols even"><section class="block"><h2>Hardest words</h2>${hardList(x, 'v', 12)}</section><section class="block"><h2>Hardest grammar</h2>${hardList(x, 'g', 8)}</section></div>
+  ${next ? `<a class="nextl ${next.wail.online ? 'viacall' : ''}" href="#/tag/${next.date}"><span class="stop">${x.ic(next.wail.online ? 'call' : 'wail')}</span><span><strong>${x.esc(W.title)}</strong><small>${x.long(next.date)}, ${W.at}${sy.status.learnerTz && sy.status.learnerTz !== sy.tz() ? ` (${x.esc(sy.status.learnerTz.split('/').pop().replace(/_/g, ' '))} time)` : ''}. Open the lesson plan</small></span></a>` : ''}
+  <section class="block" data-towrite hidden></section>
+  ${behind(x)}<div class="cols even"><section class="block"><h2>Hardest words</h2>${hardList(x, 'v', 12)}</section><section class="block"><h2>Hardest grammar</h2>${hardList(x, 'g', 8)}</section></div>
+  <section class="block"><h2>Mini-tests</h2><div data-tests></div></section>
   <section class="block"><h2>The month</h2>${x.month()}</section>
+  <section class="block"><h2>Stamps</h2>${x.stampBook()}</section>
   <section class="block" id="notes"><h2>Voice notes</h2><p>Record something for Lyna. She can only hear it from the day you choose.</p><form class="rec"><div class="row"><button type="button" class="btn" data-r="rec">${x.ic('speak')}<span>Record</span></button><label class="btn line">Choose a file<input type="file" accept="audio/*" hidden></label></div><audio controls hidden></audio><div class="fields"><label>Title<input name="title" maxlength="120" required placeholder="Viel Glück!"></label><label>Unlocks on<input name="day" type="date" required min="${t}" value="${next?.date || t}"></label></div><button class="btn" data-r="send" disabled>Save voice note</button></form><ul class="notes" data-list></ul></section>${linkBlocks()}</div>`;
-  wireLinks(x); recorder(x);
+  wireLinks(x); recorder(x); wr.summary(x); toWrite(x);
 }
 let live = null; export const stopRec = () => { live?.(); live = null; };
 function recorder(x) {

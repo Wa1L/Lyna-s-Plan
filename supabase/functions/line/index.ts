@@ -34,6 +34,10 @@ async function send(d: any, msg: unknown, ttl = 3600) {
   return res.status;
 }
 
+const tell = async (role: string, msg: unknown) => { try { for (const d of ok(await db.from('devices').select('*').eq('role', role)) as any[]) await send(d, msg).catch(() => 0); } catch (e) { console.error(e); } };
+const str = (v: unknown, n: number) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+const pts = (v: unknown, max: number) => typeof v === 'number' && v >= 0 && v <= max ? Math.round(v * 2) / 2 : null;
+
 async function tick() {
   const devs = ok(await db.from('devices').select('*')) as any[]; if (!devs.length) return { sent: 0 };
   const DAYS = await days(); const p = ok(await db.from('progress').select('doc,rev,tz,updated_at').eq('id', 1).single()) as any, now = new Date(); let sent = 0;
@@ -109,6 +113,30 @@ Deno.serve(async req => {
       case 'note-del': {
         if (role !== 'coach') return json({ error: 'role' }, 403);
         const n = ok(await db.from('notes').delete().eq('id', b.id).select('path')) as any[]; if (n.length) await db.storage.from('notes').remove(n.map(x => x.path)); return json({ ok: true });
+      }
+      case 'texts': return json({ texts: ok(await db.from('texts').select('*').order('sent_at', { ascending: false }).limit(200)), scores: ok(await db.from('scores').select('*')) });
+      case 'text-send': {
+        if (role !== 'learner') return json({ error: 'role' }, 403);
+        const task = str(b.task, 20), body = str(b.body, 3000), title = str(b.title, 80); if (!/^[a-z0-9]+$/.test(task) || !body) return json({ error: 'fields' }, 400);
+        // Sending again before the correction replaces the waiting text.
+        const up = ok(await db.from('texts').update({ body, sent_at: new Date().toISOString() }).eq('task', task).is('fixed_at', null).select('id')) as any[];
+        if (!up.length) ok(await db.from('texts').insert({ task, body }));
+        await tell('coach', { title: 'Lyna sent you a text', body: `${title || 'A new text'} is ready to correct.`, url: `./#/schreiben/${task}` });
+        return json({ ok: true });
+      }
+      case 'text-fix': {
+        if (role !== 'coach') return json({ error: 'role' }, 403);
+        const fixed = str(b.fixed, 3000), points = pts(b.points, 10); if (!fixed || points === null) return json({ error: 'fields' }, 400);
+        const r = ok(await db.from('texts').update({ fixed, comment: str(b.comment, 1000), points, fixed_at: new Date().toISOString(), seen_at: null }).eq('id', str(b.id, 40)).eq('sent_at', str(b.sent_at, 40)).select('task')) as any[];
+        if (!r.length) return json({ error: 'changed' }, 409);
+        await tell('learner', { title: 'Wail corrected your text', body: `${str(b.title, 80) || 'Your text'}: ${points} of 10 points.`, url: `./#/schreiben/${r[0].task}` });
+        return json({ ok: true });
+      }
+      case 'text-seen': if (role === 'learner') await db.from('texts').update({ seen_at: new Date().toISOString() }).eq('task', str(b.task, 20)).not('fixed_at', 'is', null).is('seen_at', null); return json({ ok: true });
+      case 'score': {
+        if (role !== 'coach') return json({ error: 'role' }, 403);
+        const points = pts(b.points, 15); if (![1, 2, 3].includes(b.test) || points === null) return json({ error: 'fields' }, 400);
+        ok(await db.from('scores').upsert({ test: b.test, points, note: str(b.note, 1000), at: new Date().toISOString() })); return json({ ok: true });
       }
       case 'push-key': return json({ key: (await vapid()).publicKey });
       case 'sub': {

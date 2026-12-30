@@ -1,17 +1,6 @@
 // Two people, three devices, against an in-memory copy of the server. Run: node tools/e2e-two.cjs [screenshot dir]
-const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), assert = require('assert/strict');
-const root = path.join(__dirname, '../docs'), shots = process.argv[2], T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg' };
-const srv = http.createServer((q, r) => { const p = path.join(root, q.url.split('?')[0].replace(/\/$/, '/index.html')); fs.readFile(p, (e, b) => e ? (r.writeHead(404), r.end()) : (r.writeHead(200, { 'content-type': T[path.extname(p)] || 'application/octet-stream' }), r.end(b))); }).listen(8125);
-const LY = 'lyna-aaaaa-bbbbb-ccccc-ddddd', WA = 'wail-aaaaa-bbbbb-ccccc-ddddd', S = { doc: {}, rev: 0, notes: [], uploads: 0 };
-const api = async r => {
-  const q = r.request(), code = q.headers()['x-line-code'], role = { [LY]: 'learner', [WA]: 'coach' }[code], H = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }, out = (b, status = 200) => r.fulfill({ status, headers: H, json: b });
-  if (q.method() === 'OPTIONS') return r.fulfill({ status: 200, headers: H }); if (!role) return out({ error: 'code' }, 401);
-  if (/multipart/.test(q.headers()['content-type'])) { S.uploads++; const day = /name="unlock_on"\r\n\r\n(\S+)/.exec(q.postDataBuffer().toString('latin1'))[1]; S.notes.push({ id: 'n' + S.uploads, title: 'Viel Glück!', unlock_on: day, secs: 7, heard: false, url: 'http://localhost:8125/audio/none.mp3' }); return out({ ok: true }); }
-  const b = q.postDataJSON();
-  if (b.a === 'hello') return out({ role }); if (b.a === 'pull') return out(b.rev === S.rev ? { rev: S.rev, role, tz: 'Europe/Berlin', same: true } : { doc: S.doc, rev: S.rev, tz: S.rev ? 'Europe/Berlin' : null, role });
-  if (b.a === 'push') { assert.equal(role, 'learner'); if (b.rev !== S.rev) return out({ error: 'conflict' }, 409); S.doc = b.doc; S.rev++; return out({ rev: S.rev }); }
-  if (b.a === 'notes') return out(role === 'coach' ? { notes: S.notes, locked: [] } : { notes: S.notes.filter(n => n.unlock_on <= '2027-01-04'), locked: S.notes.map(n => n.unlock_on).filter(d => d > '2027-01-04') }); return out({ ok: true });
-};
+const { chromium } = require('playwright'), path = require('path'), assert = require('assert/strict'), { serve, api, S, LY, WA } = require('./mock.cjs');
+const shots = process.argv[2], srv = serve(8125);
 (async () => {
   const b = await chromium.launch(), errs = [], U = 'http://localhost:8125/';
   const dev = async (w, h) => { const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }), p = await c.newPage(); await p.clock.install({ time: new Date('2027-01-04T19:02:00') }); await c.route('**/functions/v1/line*', api); await c.route(/ytimg|youtube/, r => r.abort()); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); p.setDefaultTimeout(6000); return p; };

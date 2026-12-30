@@ -26,3 +26,12 @@ select cron.schedule('linie-a1-reminders', '*/5 * * * *', $$
     body := '{}'::jsonb, timeout_milliseconds := 20000)
   where exists (select 1 from public.devices)
 $$);
+
+-- Writing corner and speaking points
+create table public.texts (id uuid primary key default gen_random_uuid(), task text not null, body text not null check (length(body) <= 3000), sent_at timestamptz not null default now(), fixed text, comment text, points numeric check (points between 0 and 10), fixed_at timestamptz, seen_at timestamptz);
+create unique index texts_waiting on public.texts (task) where fixed_at is null;
+create table public.scores (test int primary key check (test between 1 and 3), points numeric not null check (points between 0 and 15), note text, at timestamptz not null default now());
+alter table public.texts enable row level security;
+alter table public.scores enable row level security;
+revoke all on public.texts, public.scores from anon, authenticated;
+grant all on public.texts, public.scores to service_role;
